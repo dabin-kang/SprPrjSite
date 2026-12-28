@@ -51,9 +51,9 @@ public class UserService {
 
         userMapper.updateLastLogin(user.getUserId());
 
-        String role = "admin".equals(user.getId())
+        String role = "admin".equalsIgnoreCase(user.getId())
                 ? "ADMIN"
-                : "USER";
+                : ("EDITOR".equalsIgnoreCase(user.getRole()) ? "EDITOR" : "MEMBER");
 
         String token = jwtUtil.generateToken(
                 String.valueOf(user.getUserId()),
@@ -99,6 +99,7 @@ public class UserService {
             .birthday(birthday)
             .address(request.getAddress())
             .password(passwordEncoder.encode(request.getPassword()))
+            .role("MEMBER")
             .build();
 
     userMapper.insert(user);
