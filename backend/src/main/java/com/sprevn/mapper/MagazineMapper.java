@@ -15,6 +15,15 @@ public interface MagazineMapper {
     @Select("SELECT COUNT(*) FROM spr_magazine")
     int countAll();
 
+    @Select("SELECT * FROM spr_magazine WHERE created_by = #{createdBy} ORDER BY created_at DESC LIMIT #{size} OFFSET #{offset}")
+    List<Magazine> findByCreator(@Param("createdBy") Long createdBy, @Param("offset") int offset, @Param("size") int size);
+
+    @Select("SELECT COUNT(*) FROM spr_magazine WHERE created_by = #{createdBy}")
+    int countByCreator(@Param("createdBy") Long createdBy);
+
+    @Select("SELECT * FROM spr_magazine WHERE magazine_id = #{magazineId} AND created_by = #{createdBy}")
+    Optional<Magazine> findByMagazineIdAndCreator(@Param("magazineId") Long magazineId, @Param("createdBy") Long createdBy);
+
     @Select("SELECT COUNT(*) FROM spr_magazine WHERE status = 1")
     int countPublished();
 
@@ -45,9 +54,20 @@ public interface MagazineMapper {
     """)
     int update(Magazine magazine);
 
+    @Update("""
+        UPDATE spr_magazine
+        SET title = #{title}, content = #{content}, category = #{category},
+            thumbnail = #{thumbnail}, status = #{status}
+        WHERE magazine_id = #{magazineId} AND created_by = #{createdBy}
+    """)
+    int updateOwned(Magazine magazine);
+
     @Update("UPDATE spr_magazine SET view_count = view_count + 1 WHERE magazine_id = #{magazineId}")
     int increaseViewCount(Long magazineId);
 
     @Delete("DELETE FROM spr_magazine WHERE magazine_id = #{magazineId}")
     int delete(Long magazineId);
+
+    @Delete("DELETE FROM spr_magazine WHERE magazine_id = #{magazineId} AND created_by = #{createdBy}")
+    int deleteOwned(@Param("magazineId") Long magazineId, @Param("createdBy") Long createdBy);
 }
