@@ -33,7 +33,7 @@ function MainPage() {
   useEffect(() => {
     const loadProjects = async () => {
       try {
-        const response = await projectApi.getProjects(1, 100);
+        const response = await projectApi.getProjects(1, 3);
 
         const rows = response?.data?.projects || [];
 
@@ -636,7 +636,7 @@ const youtubeVideos = [
 
           <div className="preview-cards">
 
-            {displayedProjects.map((project) => {
+            {projects.slice(0, 3).map((project) => {
 
               // --------------------------------------------
               // 프로젝트 이미지
