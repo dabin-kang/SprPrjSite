@@ -23,7 +23,7 @@ public class ProjectImageController {
             value = "/upload-image",
             consumes = MediaType.MULTIPART_FORM_DATA_VALUE
     )
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'EDITOR')")
     public ResponseEntity<Map<String, Object>> uploadProjectImage(
             @RequestParam("file") MultipartFile file,
             @RequestParam("slug") String slug
