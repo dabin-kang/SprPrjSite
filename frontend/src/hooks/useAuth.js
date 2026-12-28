@@ -14,7 +14,9 @@ export function AuthProvider({ children }) {
   });
 
   const isAuthenticated = !!user;
-  const isAdmin = user?.id === 'admin';
+  const role = user?.id?.toLowerCase() === 'admin' ? 'ADMIN' : (user?.role || 'MEMBER');
+  const isAdmin = role === 'ADMIN';
+  const isEditor = role === 'EDITOR';
 
   const login = useCallback(async (id, password) => {
     const response = await authApi.login({ id, password });
@@ -36,7 +38,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated, isAdmin, login, signup, logout }}>
+    <AuthContext.Provider value={{ user, role, isAuthenticated, isAdmin, isEditor, canManageMagazines: isAdmin || isEditor, login, signup, logout }}>
       {children}
     </AuthContext.Provider>
   );
