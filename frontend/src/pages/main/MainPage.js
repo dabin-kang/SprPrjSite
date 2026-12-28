@@ -72,6 +72,9 @@ function MainPage() {
     ...dbProjects,
   ];
 
+  // 메인 페이지에는 최신 프로젝트 최대 3개만 노출
+  const displayedProjects = projects.slice(0, 3);
+
   // ====================================================
   // 메인 슬라이드 이미지
   // Supabase Storage
@@ -92,7 +95,7 @@ function MainPage() {
   // Supabase Storage
   // ====================================================
 
-  const projectImagePaths = projects
+  const projectImagePaths = displayedProjects
     .map((project) => project.storage?.paths?.[0])
     .filter(Boolean);
 
@@ -633,7 +636,7 @@ const youtubeVideos = [
 
           <div className="preview-cards">
 
-            {projects.map((project) => {
+            {displayedProjects.map((project) => {
 
               // --------------------------------------------
               // 프로젝트 이미지
