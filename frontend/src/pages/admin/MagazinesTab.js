@@ -66,7 +66,13 @@ function MagazinesTab({ editorMode = false }) {
         if (!Number.isSafeInteger(magazineId) || magazineId <= 0) {
           throw new Error('등록한 매거진 ID를 확인할 수 없습니다.');
         }
-        navigate(`/magazine/${magazineId}`);
+        if (editorMode) {
+          setFormOpen(false);
+          setEditingId(null);
+          await list.reload();
+        } else {
+          navigate(`/magazine/${magazineId}`);
+        }
         return;
       }
 
