@@ -94,6 +94,44 @@ function MagazinesTab() {
     }
   };
 
+  const uploadThumbnail = async (file) => {
+    if (!file) return;
+
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      setFormError('JPG, PNG, WEBP 이미지 파일만 선택할 수 있습니다.');
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setFormError('썸네일은 5MB 이하로 등록해 주세요.');
+      return;
+    }
+
+    setUploadingImage(true);
+    setFormError('');
+
+    try {
+      const response = await projectApi.uploadProjectImage(file, 'magazine-thumbnail');
+      if (!response?.imageUrl) {
+        throw new Error('썸네일 업로드 결과를 확인할 수 없습니다.');
+      }
+
+      const publicUrl = getPublicStorageUrl(response.imageUrl);
+      if (!publicUrl) {
+        throw new Error('업로드된 썸네일 주소를 확인할 수 없습니다.');
+      }
+
+      setForm((current) => ({
+        ...current,
+        thumbnail: publicUrl,
+      }));
+    } catch (error) {
+      setFormError(getErrorMessage(error, '썸네일 업로드에 실패했습니다.'));
+    } finally {
+      setUploadingImage(false);
+    }
+  };
+
   const handleDelete = async (magazineId) => {
     if (!window.confirm('이 매거진을 삭제할까요?')) return;
     try {
@@ -154,14 +192,46 @@ function MagazinesTab() {
                 </select>
               </Field>
             </div>
-            <Field label="썸네일 URL">
-              <input
-                className="form-control"
-                type="url"
-                maxLength={500}
-                value={form.thumbnail}
-                onChange={(e) => setForm({ ...form, thumbnail: e.target.value })}
-              />
+            <Field label="매거진 대표 썸네일">
+              <div className="magazine-thumbnail-editor">
+                {form.thumbnail ? (
+                  <div className="magazine-thumbnail-preview">
+                    <img
+                      src={getPublicStorageUrl(form.thumbnail) || form.thumbnail}
+                      alt={form.title ? `${form.title} 썸네일 미리보기` : '매거진 썸네일 미리보기'}
+                    />
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-danger"
+                      onClick={() => {
+                        setForm((current) => ({ ...current, thumbnail: '' }));
+                        setFormError('');
+                      }}
+                      disabled={uploadingImage || saving}
+                    >
+                      이미지 제거
+                    </button>
+                  </div>
+                ) : (
+                  <div className="magazine-thumbnail-empty">
+                    <span>선택한 썸네일이 없습니다.</span>
+                  </div>
+                )}
+                <input
+                  className="form-control"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  aria-label="매거진 썸네일 이미지 파일 선택"
+                  disabled={uploadingImage || saving}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = '';
+                    uploadThumbnail(file);
+                  }}
+                />
+                <p className="admin-editor-hint">JPG, PNG, WEBP 이미지 / 최대 5MB</p>
+                {uploadingImage && <p role="status">썸네일 업로드 중...</p>}
+              </div>
             </Field>
             <Field label="내용">
               <RichContentEditor
