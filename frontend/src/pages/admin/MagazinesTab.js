@@ -13,7 +13,7 @@ const EMPTY_MAGAZINE = {
   status: '0',
 };
 
-const CATEGORIES = ['트렌드', '기술', '비즈니스', '디자인'];
+const CATEGORIES = ['비즈니스', '일상', '아이디어'];
 
 function MagazinesTab() {
   const navigate = useNavigate();
