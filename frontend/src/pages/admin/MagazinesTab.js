@@ -276,12 +276,14 @@ function MagazinesTab({ editorMode = false }) {
                   <td>{magazine.status === 1 ? '공개' : '비공개'}</td>
                   <td>
                     <div className="action-buttons">
-                      <Link
-                        className="btn btn-sm btn-secondary"
-                        to={`/magazine/${magazine.magazineId}`}
-                      >
-                        상세
-                      </Link>
+                      {!editorMode && (
+                        <Link
+                          className="btn btn-sm btn-secondary"
+                          to={`/magazine/${magazine.magazineId}`}
+                        >
+                          상세
+                        </Link>
+                      )}
                       <button type="button" className="btn btn-sm btn-primary" onClick={() => openEdit(magazine)}>수정</button>
                       <button type="button" className="btn btn-sm btn-danger" onClick={() => handleDelete(magazine.magazineId)}>삭제</button>
                     </div>
