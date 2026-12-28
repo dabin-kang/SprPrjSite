@@ -105,15 +105,10 @@ function ProjectPage() {
     <main className="projects-page">
 
       <section className="page-header">
-        <p className="page-label">PROJECT</p>
-
-        <h1>프로젝트</h1>
-
-        <p>
-          지역의 이야기와 공간을 바탕으로 만든
-          <br />
-          다양한 프로젝트.
-        </p>
+        <div className="container">
+          <h1>프로젝트</h1>
+          <p>지역의 이야기와 공간을 바탕으로 만든 다양한 프로젝트.</p>
+        </div>
       </section>
 
       {loading && (
@@ -122,7 +117,7 @@ function ProjectPage() {
         </p>
       )}
 
-      <section className="projects-grid">
+      <section className="projects-grid container">
         {projects.map((project) => {
           const storagePath =
             project.storage?.paths?.[0];
@@ -147,13 +142,11 @@ function ProjectPage() {
                   />
                 ) : (
                   <div className="proj-thumbnail-loading">
-                    <span>IMAGE LOADING...</span>
+                    <span>이미지를 준비 중입니다.</span>
                   </div>
                 )}
 
-                <span className="proj-num">
-                  {String(project.number).padStart(2, '0')}
-                </span>
+                {project.number && <span className="proj-num">{String(project.number).padStart(2, '0')}</span>}
 
               </div>
 
@@ -163,7 +156,7 @@ function ProjectPage() {
                 <p>{project.description}</p>
 
                 <span className="project-more">
-                  VIEW PROJECT →
+                  프로젝트 보기 ↗
                 </span>
               </div>
             </Link>

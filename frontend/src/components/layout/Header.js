@@ -11,7 +11,7 @@ function Header() {
 
   const navLinks = [
     { path: '/', label: '홈' },
-    { path: '/about', label: '소   개' },
+    { path: '/about', label: '소개' },
   // { path: '/events', label: '이벤트' },
     { path: '/projects', label: '프로젝트' },
     { path: '/magazine', label: '매거진' },
@@ -36,12 +36,13 @@ function Header() {
           <span className="logo-sp">말랑뮤즈</span>
         </Link>
 
-        <nav className={`nav ${menuOpen ? 'open' : ''}`}>
+        <nav className="nav" aria-label="주요 메뉴">
           {navLinks.map(({ path, label }) => (
             <Link
               key={path}
               to={path}
               className={`nav-link ${isActive(path) ? 'active' : ''}`}
+              aria-current={isActive(path) ? 'page' : undefined}
               onClick={() => setMenuOpen(false)}
             >
               {label}
@@ -73,7 +74,9 @@ function Header() {
         <button
           className={`hamburger ${menuOpen ? 'open' : ''}`}
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="메뉴"
+          aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
           <span />
           <span />
@@ -83,9 +86,9 @@ function Header() {
 
       {/* 모바일 메뉴 */}
       {menuOpen && (
-        <div className="mobile-menu">
+        <nav id="mobile-navigation" className="mobile-menu" aria-label="모바일 메뉴">
           {navLinks.map(({ path, label }) => (
-            <Link key={path} to={path} className="mobile-nav-link" onClick={() => setMenuOpen(false)}>
+            <Link key={path} to={path} className={`mobile-nav-link ${isActive(path) ? 'active' : ''}`} aria-current={isActive(path) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>
               {label}
             </Link>
           ))}
@@ -104,7 +107,7 @@ function Header() {
               </>
             )}
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

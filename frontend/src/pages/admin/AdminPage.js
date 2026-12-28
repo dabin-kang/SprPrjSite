@@ -25,15 +25,14 @@ function AdminPage() {
     <div className="admin-page">
       <aside className="admin-sidebar">
         <div className="admin-brand">
-          <span className="admin-brand-mark">S</span>
+          <span className="admin-brand-mark" aria-hidden="true">M</span>
           <span className="admin-brand-copy">
-            <strong>SPREVN</strong>
-            <small>CONTROL CENTER</small>
+            <strong>말랑뮤즈</strong>
+            <small>관리자</small>
           </span>
         </div>
-        <p className="admin-nav-caption">WORKSPACE</p>
         <nav className="admin-nav" aria-label="관리자 메뉴">
-          {TABS.map((tab, index) => (
+          {TABS.map((tab) => (
             <button
               key={tab.key}
               type="button"
@@ -41,19 +40,11 @@ function AdminPage() {
               aria-current={activeTab === tab.key ? 'page' : undefined}
               onClick={() => setActiveTab(tab.key)}
             >
-              <span className="admin-nav-index">{String(index + 1).padStart(2, '0')}</span>
               <span>{tab.label}</span>
               <span className="admin-nav-arrow" aria-hidden="true">›</span>
             </button>
           ))}
         </nav>
-        <div className="admin-sidebar-status">
-          <span className="admin-status-dot" />
-          <span>
-            <strong>관리자 작업 공간</strong>
-            <small>콘텐츠 운영 콘솔</small>
-          </span>
-        </div>
       </aside>
 
       <main className="admin-content">
@@ -66,7 +57,6 @@ function AdminPage() {
             <span className="admin-profile-avatar">관</span>
             <span>
               <strong>관리자</strong>
-              <small>Administrator</small>
             </span>
           </div>
         </header>

@@ -67,10 +67,10 @@ function SignupPage() {
         <div className="auth-visual">
           <div className="auth-visual-content">
             <div className="auth-logo">
-              <span className="logo-sp">SP</span>REVN
+              말랑뮤즈
             </div>
-            <h2>스프레브에 오신 것을<br />환영합니다!</h2>
-            <p>회원가입하고 스프레브의<br />모든 서비스를 이용하세요.</p>
+            <h2>말랑뮤즈에 오신 것을<br />환영합니다!</h2>
+            <p>회원가입하고 말랑뮤즈의<br />모든 서비스를 이용하세요.</p>
             <div className="auth-visual-deco">
               <div className="deco-circle" />
               <div className="deco-circle deco-2" />

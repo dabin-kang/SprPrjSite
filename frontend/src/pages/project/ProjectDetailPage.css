@@ -1,7 +1,7 @@
 .project-detail-page {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 100px 24px;
+  padding: clamp(40px,7vw,86px) var(--gutter);
 }
 
 
@@ -11,13 +11,14 @@
 
 .project-detail-header {
   max-width: 800px;
-  margin-bottom: 70px;
+  margin-bottom: 42px;
 }
 
 .project-detail-header h1 {
   margin: 0 0 20px;
-  font-size: 64px;
-  line-height: 1.1;
+  font: 700 clamp(2.4rem,5.5vw,4.5rem)/1.18 var(--font-display);
+  letter-spacing: -.04em;
+  word-break: keep-all; overflow-wrap: anywhere;
 }
 
 .project-detail-description {
@@ -70,7 +71,8 @@
 
   overflow: hidden;
 
-  background: #f4f4f4;
+  background: #e6ddcb;
+  border: 1px solid var(--border);
 
   touch-action: pan-y;
 
@@ -299,12 +301,10 @@
   letter-spacing: 0.15em;
 }
 
-.project-content-text h2 {
+.project-content-text > h2 {
   margin: 0 0 20px;
 
-  font-size: 32px;
-
-  line-height: 1.2;
+  font: 700 clamp(1.6rem,3vw,2.25rem)/1.3 var(--font-display);
 }
 
 .project-content-text > p:last-child {
@@ -347,7 +347,7 @@
 .project-products-section > .project-content-text {
   max-width: 720px;
 
-  margin-bottom: 70px;
+  margin-bottom: 42px;
 }
 
 
@@ -506,9 +506,9 @@
 
   padding: 24px 28px;
 
-  background: #111;
+  background: var(--primary);
 
-  color: #fff;
+  color: #fffdf6;
 
   text-decoration: none;
 
@@ -518,7 +518,7 @@
 }
 
 .project-map-link:hover {
-  background: #222;
+  background: var(--accent);
 
   transform: translateY(-2px);
 }
@@ -545,15 +545,15 @@
 .project-detail-navigation {
   padding-top: 60px;
 
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--border);
 }
 
 .project-detail-navigation a {
-  color: inherit;
+  color: var(--accent);
 
   text-decoration: none;
 
-  font-size: 13px;
+  font-size: 14px;
 
   letter-spacing: 0.1em;
 }
@@ -566,7 +566,7 @@
 @media (max-width: 700px) {
 
   .project-detail-page {
-    padding: 60px 20px;
+    padding: 40px var(--gutter);
   }
 
   .project-detail-header {
@@ -574,7 +574,7 @@
   }
 
   .project-detail-header h1 {
-    font-size: 42px;
+    font-size: clamp(2rem,9vw,3rem);
   }
 
   .project-detail-description {
@@ -715,3 +715,6 @@
   }
 
 }
+.project-detail-header .page-label { margin-bottom: 12px; }
+.project-content-image, .project-detail-image { min-width: 0; }
+.project-detail-navigation a:hover { text-decoration: underline; text-underline-offset: 4px; }

@@ -110,7 +110,6 @@ function InquiryPage() {
       {/* PAGE HEADER */}
       <header className="inquiry-header">
         <div className="container">
-          <p className="inquiry-label">CONTACT</p>
 
           <h1>문의하기</h1>
 
@@ -131,7 +130,6 @@ function InquiryPage() {
           <div className="inquiry-info">
 
             <div className="inquiry-info-header">
-              <p className="section-label">CONTACT INFO</p>
 
               <h2>연락처 정보</h2>
 
@@ -195,7 +193,6 @@ function InquiryPage() {
           <div className="inquiry-form-wrap">
 
             <div className="inquiry-form-header">
-              <p className="section-label">SEND MESSAGE</p>
 
               <h2>문의 작성</h2>
 

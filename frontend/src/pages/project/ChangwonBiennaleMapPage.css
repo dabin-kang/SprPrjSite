@@ -1,9 +1,3 @@
-
-가 실제 파일에 들어가 있었다는 것입니다.
-
-아래에는 그런 코드펜스가 없습니다.
-
-```css
 /* =========================================================
    CHANGWON BIENNALE MAP
    ========================================================= */
@@ -11,8 +5,8 @@
 .biennale-map-page {
   width: 100%;
   min-height: 100vh;
-  background: #f7f7f5;
-  color: #111;
+  background: var(--bg);
+  color: var(--primary);
 }
 
 
@@ -21,9 +15,9 @@
    ========================================================= */
 
 .biennale-map-header {
-  padding: 110px 24px 80px;
-  background: #111;
-  color: #fff;
+  padding: clamp(44px,7vw,86px) var(--gutter);
+  background: var(--primary);
+  color: #fffdf6;
 }
 
 .biennale-map-header-inner {
@@ -35,13 +29,12 @@
   margin-bottom: 24px;
   font-size: 12px;
   letter-spacing: 0.16em;
-  opacity: 0.55;
+  color: var(--ochre);
 }
 
 .biennale-map-header h1 {
   margin: 0 0 24px;
-  font-size: clamp(48px, 7vw, 88px);
-  font-weight: 500;
+  font: 700 clamp(2.5rem,6vw,4.75rem)/1.2 var(--font-display);
   letter-spacing: -0.05em;
   line-height: 1;
 }
@@ -68,7 +61,8 @@
   max-width: 1400px;
   min-height: 720px;
   margin: 0 auto;
-  background: #fff;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
   overflow: hidden;
 }
 
@@ -80,8 +74,8 @@
 .biennale-map-sidebar {
   display: flex;
   flex-direction: column;
-  border-right: 1px solid #e5e5e5;
-  background: #fff;
+  border-right: 1px solid var(--border);
+  background: var(--bg-white);
 }
 
 .map-sidebar-intro {
@@ -93,7 +87,7 @@
   margin-bottom: 14px;
   font-size: 10px;
   letter-spacing: 0.15em;
-  color: #999;
+  color: var(--text-gray);
 }
 
 .map-sidebar-intro h2 {
@@ -127,14 +121,14 @@
   background: transparent;
   border: none;
   border-bottom: 2px solid transparent;
-  color: #999;
+  color: var(--text-gray);
   font-size: 13px;
   cursor: pointer;
 }
 
 .map-tabs button.active {
-  border-bottom-color: #111;
-  color: #111;
+  border-bottom-color: var(--accent);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -163,11 +157,11 @@
 }
 
 .map-list-item:hover {
-  background: #f7f7f5;
+  background: var(--paper);
 }
 
 .map-list-item.selected {
-  background: #f4f4f1;
+  background: #e9dfcd;
   border-left-color: #111;
 }
 
@@ -175,7 +169,7 @@
   flex-shrink: 0;
   padding-top: 2px;
   font-size: 11px;
-  color: #999;
+  color: var(--text-gray);
   letter-spacing: 0.08em;
 }
 
@@ -194,7 +188,7 @@
 .map-list-content small {
   font-size: 12px;
   line-height: 1.5;
-  color: #999;
+  color: var(--text-gray);
 }
 
 
@@ -217,7 +211,7 @@
   border: 1px solid #ddd;
   border-radius: 50%;
   font-size: 20px;
-  color: #999;
+  color: var(--text-gray);
 }
 
 .map-empty h3 {
@@ -230,7 +224,7 @@
   margin: 0;
   font-size: 12px;
   line-height: 1.7;
-  color: #999;
+  color: var(--text-gray);
 }
 
 
@@ -302,7 +296,7 @@
   margin-bottom: 18px;
   font-size: 10px;
   letter-spacing: 0.2em;
-  color: #999;
+  color: var(--text-gray);
 }
 
 .map-error h2 {
@@ -371,7 +365,7 @@
   margin-bottom: 12px;
   font-size: 10px;
   letter-spacing: 0.15em;
-  color: #999;
+  color: var(--text-gray);
 }
 
 .map-detail-card h3 {
@@ -401,7 +395,7 @@
   border-top: 1px solid #eee;
   font-size: 11px;
   line-height: 1.6;
-  color: #999;
+  color: var(--text-gray);
 }
 
 

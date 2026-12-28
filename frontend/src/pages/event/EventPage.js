@@ -6,6 +6,9 @@ import { useSignedUrls } from '../../hooks/useSignedUrl';
 
 
 
+const EVENT_COLORS = ['#d5b578', '#b9bda6', '#c69d8d'];
+const eventColor = id => EVENT_COLORS[Math.abs(id || 0) % EVENT_COLORS.length];
+
 const DUMMY_EVENTS = [
   { eventId: 1, title: '용지호수 산책', content: '봄을 맞아 특별한 혜택을 드립니다.', startDate: '2024-03-01', endDate: '2024-04-30', status: 1 },
   { eventId: 2, title: '회원가입 축하 이벤트', content: '신규 회원가입 시 특별 포인트를 드립니다.', startDate: '2024-01-01', endDate: '2024-12-31', status: 1 },
@@ -54,7 +57,7 @@ function EventPage() {
         <div className="container">
           <h1>이벤트</h1>
           <p>창원 용지호수 산책</p>
-          <img src={urls[0]?.signedUrl} />
+          {urls[0]?.signedUrl && <img className="event-header-image" src={urls[0].signedUrl} alt="창원 용지호수 산책" />}
         </div>
       </div>
 
@@ -67,7 +70,7 @@ function EventPage() {
               <div className="events-grid">
                 {events.map((event) => (
                   <div key={event.eventId} className="event-card card" onClick={() => setSelected(event)}>
-                    <div className="event-img" style={{ background: `hsl(${event.eventId * 40 + 200}, 55%, 65%)` }}>
+                    <div className="event-img" style={{ background: eventColor(event.eventId) }}>
                       <div className="event-date">
                         {event.startDate && event.startDate.split('T')[0]}
                       </div>
@@ -103,7 +106,7 @@ function EventPage() {
         <div className="modal-overlay" onClick={() => setSelected(null)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <button className="modal-close" onClick={() => setSelected(null)}>✕</button>
-            <div className="modal-img" style={{ background: `hsl(${selected.eventId * 40 + 200}, 55%, 65%)` }}>
+            <div className="modal-img" style={{ background: eventColor(selected.eventId) }}>
               <span>EVENT</span>
             </div>
             <div className="modal-body">

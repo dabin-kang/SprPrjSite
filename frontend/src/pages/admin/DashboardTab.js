@@ -3,10 +3,10 @@ import { adminApi } from '../../api';
 import { getErrorMessage } from './CmsShared';
 
 const cards = [
-  { key: 'totalUsers', label: '총 회원 수', icon: '👥', color: '#667eea' },
-  { key: 'totalEvents', label: '총 이벤트', icon: '🎉', color: '#f093fb' },
-  { key: 'totalProjects', label: '총 프로젝트', icon: '🚀', color: '#4facfe' },
-  { key: 'unansweredInquiries', label: '미답변 문의', icon: '💬', color: '#fa709a' },
+  { key: 'totalUsers', label: '총 회원 수', color: '#686e50' },
+  { key: 'totalEvents', label: '총 이벤트', color: '#b08c40' },
+  { key: 'totalProjects', label: '총 프로젝트', color: '#765746' },
+  { key: 'unansweredInquiries', label: '미답변 문의', color: '#9b402c' },
 ];
 
 function DashboardTab() {
@@ -41,21 +41,12 @@ function DashboardTab() {
           <article
             key={card.key}
             className="stat-card"
-            style={{ borderLeft: `4px solid ${card.color}` }}
+            style={{ borderLeftColor: card.color }}
           >
-            <div className="stat-card-icon" style={{ background: `${card.color}20`, color: card.color }}>
-              {card.icon}
-            </div>
-            <div>
-              <div className="stat-card-value">{stats?.[card.key] ?? 0}</div>
-              <div className="stat-card-label">{card.label}</div>
-            </div>
+            <div className="stat-card-label">{card.label}</div>
+            <div className="stat-card-value">{stats?.[card.key] ?? 0}</div>
           </article>
         ))}
-      </div>
-      <div className="admin-welcome">
-        <h2>관리자 페이지</h2>
-        <p>각 메뉴에서 회원과 사이트 콘텐츠를 관리할 수 있습니다.</p>
       </div>
     </section>
   );

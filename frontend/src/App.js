@@ -61,7 +61,7 @@ function AppRoutes() {
 
         {/* 관리자 전용 */}
         <Route path="admin" element={<PrivateRoute adminOnly><AdminPage /></PrivateRoute>} />
-        <Route path="editor" element={<PrivateRoute editorAllowed><div className="admin-page"><main className="admin-content"><div className="admin-body"><MagazinesTab editorMode /></div></main></div></PrivateRoute>} />
+        <Route path="editor" element={<PrivateRoute editorAllowed><div className="admin-page editor-page"><main className="admin-content"><div className="admin-body"><MagazinesTab editorMode /></div></main></div></PrivateRoute>} />
 
         {/* 404 처리 */}
         <Route path="*" element={<Navigate to="/" replace />} />

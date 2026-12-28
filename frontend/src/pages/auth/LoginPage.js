@@ -38,7 +38,7 @@ function LoginPage() {
         <div className="auth-visual">
           <div className="auth-visual-content">
             <div className="auth-logo">
-              <span className="logo-sp">SP</span>REVN
+              말랑뮤즈
             </div>
             <h2>다시 만나서 반갑습니다!</h2>
             <p>말랑뮤즈의 다양한 서비스를<br />로그인하고 경험해보세요.</p>

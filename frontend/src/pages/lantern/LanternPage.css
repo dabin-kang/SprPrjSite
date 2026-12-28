@@ -1585,8 +1585,8 @@
 /* 소원 텍스트 목록 */
 .lantern-wishes {
   padding: 80px 24px;
-  background: #f8f6f0;
-  color: #242538;
+  background: var(--paper);
+  color: var(--primary);
 }
 
 .lantern-wishes-inner {
@@ -1595,7 +1595,7 @@
 }
 
 .lantern-wishes .lantern-eyebrow {
-  color: #77768a;
+  color: var(--text-gray);
   text-align: center;
 }
 
@@ -1609,20 +1609,19 @@
 
 .lantern-wishes-heading h2 {
   margin: 0;
-  font-size: clamp(26px, 4vw, 36px);
-  font-weight: 500;
+  font: 700 clamp(26px,4vw,36px)/1.3 var(--font-display);
   letter-spacing: -0.05em;
 }
 
 .lantern-wishes-heading span {
   flex-shrink: 0;
-  color: #77768a;
+  color: var(--text-gray);
   font-size: 13px;
 }
 
 .lantern-wishes-description {
   margin: 12px 0 30px;
-  color: #77768a;
+  color: var(--text-gray);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -1631,7 +1630,7 @@
   padding: 32px 16px;
   border-top: 1px solid #e5e1d8;
   border-bottom: 1px solid #e5e1d8;
-  color: #77768a;
+  color: var(--text-gray);
   text-align: center;
   line-height: 1.8;
 }
@@ -1664,7 +1663,7 @@
 
 .lantern-wish-text p {
   margin: 0;
-  color: #292a3b;
+  color: var(--text-dark);
   font-size: 15px;
   line-height: 1.8;
   overflow-wrap: anywhere;
@@ -1672,17 +1671,17 @@
 
 .lantern-wish-meta {
   margin-top: 8px;
-  color: #898797;
+  color: var(--text-gray);
   font-size: 12px;
 }
 
 .lantern-wish-view {
   flex-shrink: 0;
   padding: 7px 12px;
-  border: 1px solid #dedbd2;
-  border-radius: 999px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
   background: transparent;
-  color: #555469;
+  color: var(--accent);
   cursor: pointer;
 }
 
@@ -1708,8 +1707,8 @@
 
 .lantern-message{
   padding: 80px 24px;
-  background: #f8f6f0;
-  color: #242538;
+  background: var(--paper);
+  color: var(--primary);
 
   display: flex;
   justify-content: center;

@@ -248,7 +248,7 @@ function MagazinesTab({ editorMode = false }) {
       </div>
 
       {formOpen && (
-        <form className="card admin-editor" onSubmit={handleSave}>
+        <form className="card admin-editor magazine-editor-form" onSubmit={handleSave}>
           <div className="card-body">
             <h3>{editingId === null ? '새 매거진 등록' : '매거진 수정'}</h3>
             {editingId === null && (
@@ -256,7 +256,9 @@ function MagazinesTab({ editorMode = false }) {
             )}
             <Field label="제목">
               <input
-                className="form-control"
+                className="form-control magazine-title-input"
+                placeholder="매거진 제목을 입력하세요"
+                aria-label="매거진 제목"
                 maxLength={200}
                 required
                 value={form.title}

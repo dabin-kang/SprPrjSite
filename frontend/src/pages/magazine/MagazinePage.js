@@ -5,14 +5,11 @@ import './MagazinePage.css';
 
 const PAGE_SIZE = 9;
 const CATEGORIES = ['전체', '비즈니스', '일상', '아이디어'];
-const GRADIENTS = [
-  'linear-gradient(135deg, #667eea, #764ba2)',
-  'linear-gradient(135deg, #f093fb, #f5576c)',
-  'linear-gradient(135deg, #4facfe, #00f2fe)',
-  'linear-gradient(135deg, #43e97b, #38f9d7)',
-  'linear-gradient(135deg, #fa709a, #fee140)',
-  'linear-gradient(135deg, #a18cd1, #fbc2eb)',
-];
+const COVER_COLORS = {
+  비즈니스: '#b7bca0',
+  일상: '#d8b671',
+  아이디어: '#bd8d79',
+};
 
 function getErrorMessage(error, fallback) {
   if (typeof error === 'string') return error;
@@ -81,13 +78,14 @@ function MagazinePage() {
       <header className="page-header">
         <div className="container">
           <h1>매거진</h1>
-          <p>스프레브의 인사이트와 트렌드를 확인하세요</p>
+          <p>말랑뮤즈의 일상, 아이디어와 인사이트를 기록합니다.</p>
         </div>
       </header>
 
       <section className="section">
-        <div className="container">
-          <div className="magazine-archive-filter" aria-label="매거진 연월 검색">
+        <div className="container magazine-layout">
+          <aside className="magazine-archive-filter" aria-label="매거진 연월 검색">
+            <h2>날짜로 찾기</h2>
             <div className="archive-filter-group">
               <span className="archive-filter-label">연도</span>
               <div className="archive-filter-buttons">
@@ -112,7 +110,7 @@ function MagazinePage() {
                 ))}
               </div>
             </div>
-            <div className="archive-filter-group">
+            <div className="archive-filter-group archive-month-group">
               <span className="archive-filter-label">월</span>
               <div className="archive-filter-buttons">
                 <button
@@ -145,8 +143,10 @@ function MagazinePage() {
                 날짜 초기화
               </button>
             )}
-          </div>
-          <div className="category-filter" aria-label="매거진 카테고리">
+          </aside>
+          <div className="magazine-results">
+          <div className="magazine-results-top">
+          <div className="category-filter" role="group" aria-label="매거진 카테고리">
             {CATEGORIES.map((item) => {
               const active = (item === '전체' && !category) || category === item;
               return (
@@ -162,6 +162,8 @@ function MagazinePage() {
               );
             })}
           </div>
+          {!loading && !error && <span className="magazine-result-count" aria-live="polite">총 {total.toLocaleString()}편</span>}
+          </div>
 
           {loading ? (
             <div className="spinner" role="status">매거진을 불러오는 중입니다.</div>
@@ -173,29 +175,33 @@ function MagazinePage() {
               </button>
             </div>
           ) : magazines.length === 0 ? (
-            <p className="magazine-empty">등록된 매거진이 없습니다.</p>
+            <p className="magazine-empty">{year || month || category ? "선택한 조건에 해당하는 매거진이 없습니다." : "등록된 매거진이 없습니다."}</p>
           ) : (
             <>
               <div className="magazines-grid">
-                {magazines.map((magazine, index) => (
+                {magazines.map((magazine) => (
                   <Link
                     key={magazine.magazineId}
                     to={`/magazine/${magazine.magazineId}`}
                     className="mag-card card"
                   >
-                    <div className="mag-thumbnail" style={{ background: GRADIENTS[index % GRADIENTS.length] }}>
+                    <div className="mag-thumbnail" style={{ backgroundColor: COVER_COLORS[magazine.category] || 'var(--ochre)' }}>
+                      <div className="mag-cover-pattern" aria-hidden="true" />
                       {magazine.thumbnail && (
-                        <img src={magazine.thumbnail} alt="" loading="lazy" />
+                        <img src={magazine.thumbnail} alt="" loading="lazy" onError={event => { event.currentTarget.hidden = true; }} />
                       )}
-                      <span className="mag-category-badge">{magazine.category || '미분류'}</span>
                     </div>
                     <div className="card-body">
-                      <h2 className="card-title">{magazine.title}</h2>
                       <div className="mag-meta">
-                        <span>조회 {magazine.viewCount?.toLocaleString() || 0}</span>
-                        <time dateTime={magazine.createdAt}>
+                        <span className="mag-category-badge">{magazine.category || '미분류'}</span>
+                        <time dateTime={magazine.magazineDate || magazine.createdAt}>
                           {magazine.magazineDate || magazine.createdAt?.split('T')[0] || '날짜 미정'}
                         </time>
+                      </div>
+                      <h2 className="card-title">{magazine.title}</h2>
+                      <div className="mag-card-bottom">
+                        <span>조회 {magazine.viewCount?.toLocaleString() || 0}</span>
+                        <span className="mag-read">읽기 <span aria-hidden="true">↗</span></span>
                       </div>
                     </div>
                   </Link>
@@ -225,6 +231,7 @@ function MagazinePage() {
               )}
             </>
           )}
+          </div>
         </div>
       </section>
 

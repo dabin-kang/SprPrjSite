@@ -123,6 +123,7 @@ function MainPage() {
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [autoPlay, setAutoPlay] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [isDragging, setIsDragging] = useState(false);
 
 
@@ -195,6 +196,7 @@ function MainPage() {
 
     if (
       slides.length <= 1 ||
+      !autoPlay ||
       isPaused ||
       isDragging
     ) {
@@ -218,7 +220,7 @@ function MainPage() {
       clearInterval(timer);
     };
 
-  }, [slides.length, isPaused, isDragging]);
+  }, [slides.length, autoPlay, isPaused, isDragging]);
 
 
   // ====================================================
@@ -413,401 +415,124 @@ const youtubeVideos = [
 
   return (
     <div className="main-page">
-
-      {/* ==================================================
-          HERO SLIDER
-      ================================================== */}
-
-      <section
-        className="hero-slider"
-        ref={sliderRef}
-
-        onMouseEnter={() => {
-          setIsPaused(true);
-        }}
-
-        onMouseLeave={() => {
-          setIsPaused(false);
-          handleMouseLeave();
-        }}
-
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
-
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-      >
-
-        {slides.length > 0 ? (
-
-          <div
-            className="slider-track"
-            style={{
-              transform: `translateX(-${currentIndex * 100}%)`,
-            }}
+      <section className="hero-feature container" aria-label="말랑뮤즈 소개">
+        <div className="hero-copy">
+          <h1>말랑뮤즈<span aria-hidden="true">.</span></h1>
+          <p>창의적인 아이디어와 이야기를<br className="hero-linebreak" /> 새로운 경험으로 만들어갑니다.</p>
+          <div className="hero-actions">
+            <Link to="/projects" className="btn btn-primary">프로젝트 둘러보기 <span aria-hidden="true">↗</span></Link>
+            <Link to="/magazine" className="hero-magazine-link">매거진 읽기 <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+        <div
+          className="hero-slider"
+          ref={sliderRef}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => { setIsPaused(false); handleMouseLeave(); }}
+          onFocus={() => setIsPaused(true)}
+          onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setIsPaused(false); }}
+          aria-label="메인 사진 슬라이드"
+        >
+          <div className="slider-window"
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={handleTouchEnd}
           >
-
-            {slides.map((image, index) => (
-
-              <div
-                className="slide"
-                key={index}
-              >
-
-                <img
-                  src={image.signedUrl}
-                  alt={`말랑뮤즈 메인 이미지 ${index + 1}`}
-                  draggable="false"
-                />
-
-                <div className="slide-overlay" />
-
-                <div className="slide-content">
-
-                  <span className="slide-number">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-
-                  <h1>
-                    말랑뮤즈
-                  </h1>
-
-                  <p>
-                    창의적인 아이디어와 이야기를
-                    <br />
-                    새로운 경험으로 만들어갑니다.
-                  </p>
-
-                </div>
-
+            {slides.length ? (
+              <div className="slider-track" style={{ transform: `translateX(-${currentIndex * 100}%)` }}>
+                {slides.map((image, index) => (
+                  <div className="slide" key={image.path || index} aria-hidden={index !== currentIndex}>
+                    <img src={image.signedUrl} alt={`말랑뮤즈 메인 이미지 ${index + 1}`} draggable="false" />
+                  </div>
+                ))}
               </div>
-
-            ))}
-
+            ) : <div className="slide-empty">이미지를 불러오는 중입니다.</div>}
           </div>
-
-        ) : (
-
-          <div className="slide-empty">
-            <p>이미지를 불러오는 중입니다.</p>
-          </div>
-
-        )}
-
-
-        {/* ==================================================
-            이전 버튼
-        ================================================== */}
-
-        {slides.length > 1 && (
-
-          <button
-            type="button"
-            className="slider-button slider-button-prev"
-
-            onClick={(e) => {
-              e.stopPropagation();
-              prevSlide();
-            }}
-
-            aria-label="이전 이미지"
-          >
-            ‹
-          </button>
-
-        )}
-
-
-        {/* ==================================================
-            다음 버튼
-        ================================================== */}
-
-        {slides.length > 1 && (
-
-          <button
-            type="button"
-            className="slider-button slider-button-next"
-
-            onClick={(e) => {
-              e.stopPropagation();
-              nextSlide();
-            }}
-
-            aria-label="다음 이미지"
-          >
-            ›
-          </button>
-
-        )}
-
-
-        {/* ==================================================
-            슬라이드 하단 정보
-        ================================================== */}
-
-        {slides.length > 1 && (
-
-          <div className="slider-bottom">
-
-            <div className="slider-counter">
-
-              <strong>
-                {String(currentIndex + 1).padStart(2, '0')}
-              </strong>
-
-              <span>/</span>
-
-              <span>
-                {String(slides.length).padStart(2, '0')}
-              </span>
-
+          {slides.length > 1 && (
+            <div className="slider-bottom">
+              <div className="slider-counter" aria-live="off">
+                <strong>{String(currentIndex + 1).padStart(2, '0')}</strong>
+                <span>/ {String(slides.length).padStart(2, '0')}</span>
+              </div>
+              <div className="slider-dots">
+                {slides.map((_, index) => (
+                  <button type="button" key={index} className={`slider-dot ${index === currentIndex ? 'active' : ''}`}
+                    onClick={() => goToSlide(index)} aria-label={`${index + 1}번 이미지`} aria-current={index === currentIndex ? 'true' : undefined} />
+                ))}
+              </div>
+              <div className="slider-controls">
+                <button type="button" className="slider-button" onClick={() => setAutoPlay(value => !value)}
+                  aria-label={autoPlay ? '자동 슬라이드 일시정지' : '자동 슬라이드 재생'}>{autoPlay ? 'Ⅱ' : '▷'}</button>
+                <button type="button" className="slider-button slider-button-prev" onClick={prevSlide} aria-label="이전 이미지">←</button>
+                <button type="button" className="slider-button slider-button-next" onClick={nextSlide} aria-label="다음 이미지">→</button>
+              </div>
             </div>
-
-
-            <div className="slider-dots">
-
-              {slides.map((_, index) => (
-
-                <button
-                  type="button"
-                  key={index}
-
-                  className={`slider-dot ${
-                    index === currentIndex
-                      ? 'active'
-                      : ''
-                  }`}
-
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    goToSlide(index);
-                  }}
-
-                  aria-label={`${index + 1}번 이미지`}
-                />
-
-              ))}
-
-            </div>
-
-
-            <div className="slider-hint">
-              ← DRAG →
-            </div>
-
-          </div>
-
-        )}
-
+          )}
+        </div>
       </section>
-
-
-      {/* ==================================================
-          PROJECTS
-      ================================================== */}
 
       <section className="section projects-section">
-
         <div className="container">
-
           <div className="section-header">
-
             <div>
-
-              <p className="section-label">
-                PROJECTS
-              </p>
-
-              <h2 className="section-title">
-                말랑뮤즈의 프로젝트
-              </h2>
-
-              <p className="section-subtitle">
-                지역의 이야기와 아이디어로
-                새로운 경험들을 만들어갑니다.
-              </p>
-
+              <h2 className="section-title">말랑뮤즈의 프로젝트</h2>
+              <p className="section-subtitle">지역의 이야기와 아이디어로 새로운 경험들을 만들어갑니다.</p>
             </div>
-
+            <Link to="/projects" className="section-more">전체 프로젝트 <span aria-hidden="true">↗</span></Link>
           </div>
-
-
           <div className="preview-cards">
-
-            {projects.slice(0, 3).map((project) => {
-
-              // --------------------------------------------
-              // 프로젝트 이미지
-              //
-              // Supabase Storage 프로젝트:
-              // storage.paths[0]
-              //
-              // 기존 로컬 이미지 프로젝트:
-              // project.image
-              // --------------------------------------------
-
-              const storagePath =
-                project.storage?.paths?.[0];
-
-              const supabaseImage =
-                storagePath
-                  ? projectImageMap[storagePath]
-                  : null;
-
-              const projectImage =
-                supabaseImage ||
-                project.image;
-
-
+            {displayedProjects.map(project => {
+              const storagePath = project.storage?.paths?.[0];
+              const projectImage = (storagePath ? projectImageMap[storagePath] : null) || project.image;
               return (
-
-                <article
-                  key={project.id}
-                  className="preview-card card"
-                >
-
-                  {/* 프로젝트 이미지 */}
-
-                  <div className="preview-img">
-
-                    {projectImage ? (
-
-                      <img
-                        src={projectImage}
-                        alt={project.title}
-                      />
-
-                    ) : (
-
-                      <div className="preview-img-loading">
-                        이미지를 불러오는 중입니다.
-                      </div>
-
-                    )}
-
-                  </div>
-
-
-                  {/* 프로젝트 정보 */}
-
+                <article key={project.id} className="preview-card card">
+                  <Link to={`/projects/${project.id}`} className="preview-img" aria-label={project.title}>
+                    {projectImage ? <img src={projectImage} alt="" loading="lazy" />
+                      : <div className="preview-img-loading">이미지를 준비 중입니다.</div>}
+                  </Link>
                   <div className="card-body">
-
-                    <span className="badge badge-success">
-                      PROJECT {project.number}
-                    </span>
-
-                    <h3 className="card-title">
-                      {project.title}
-                    </h3>
-
-                    <p className="card-text">
-                      {project.description}
-                    </p>
-
-                    <Link
-                      to={`/projects/${project.id}`}
-                      className="btn btn-sm btn-primary project-detail-button"
-                    >
-                      자세히 보기
-                    </Link>
-
+                    {project.number && <span className="project-index">PROJECT {project.number}</span>}
+                    <h3 className="card-title">{project.title}</h3>
+                    <p className="card-text">{project.description}</p>
+                    <Link to={`/projects/${project.id}`} className="project-detail-button">자세히 보기 <span aria-hidden="true">↗</span></Link>
                   </div>
-
                 </article>
-
               );
-
             })}
-
           </div>
-
         </div>
-
       </section>
 
-
-<section className="youtube-section">
-  <div className="youtube-container">
-
-    <div className="youtube-header">
-
-  <div className="youtube-heading">
-
-    <p className="youtube-label">
-      YOUTUBE
-    </p>
-
-    <h2>
-      영상으로 만나는 말랑뮤즈
-    </h2>
-
-    <p>
-      말랑뮤즈의 작업과 이야기를 영상으로 만나보세요.
-    </p>
-
-  </div>
-
-
-  <button
-    type="button"
-    className="youtube-channel-button"
-    onClick={() => {
-      window.open(
-        'https://www.youtube.com/@Bangmoon_bookstore',
-        '_blank',
-        'noopener,noreferrer'
-      );
-    }}
-  >
-    <span>유튜브 채널 바로가기</span>
-    <span className="youtube-channel-arrow">↗</span>
-  </button>
-
-</div>
-
-    <div className="youtube-grid">
-
-      {youtubeVideos.map((video) => (
-
-        <article
-          key={video.id}
-          className={`youtube-card ${
-            video.type === 'shorts'
-              ? 'youtube-card-shorts'
-              : ''
-          }`}
-        >
-
-          <div className="youtube-video">
-
-            <iframe
-              src={`https://www.youtube.com/embed/${video.id}`}
-              title={video.title}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
-
+      <section className="youtube-section section">
+        <div className="container youtube-container">
+          <div className="section-header youtube-header">
+            <div>
+              <h2 className="section-title">영상으로 만나는 말랑뮤즈</h2>
+              <p className="section-subtitle">말랑뮤즈의 작업과 이야기를 영상으로 만나보세요.</p>
+            </div>
+            <a href="https://www.youtube.com/@Bangmoon_bookstore" className="section-more" target="_blank" rel="noopener noreferrer">
+              유튜브 채널 바로가기 <span aria-hidden="true">↗</span>
+            </a>
           </div>
-
-          <div className="youtube-info">
-            <h3>{video.title}</h3>
+          <div className="youtube-grid">
+            {youtubeVideos.map(video => (
+              <article key={video.id} className="youtube-card">
+                <div className="youtube-video">
+                  <iframe src={`https://www.youtube.com/embed/${video.id}`} title={video.title} loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+                </div>
+                <div className="youtube-info"><h3>{video.title}</h3></div>
+              </article>
+            ))}
           </div>
-
-        </article>
-
-      ))}
-
-    </div>
-
-  </div>
-</section>
-
+        </div>
+      </section>
     </div>
   );
 }
-
 
 export default MainPage;

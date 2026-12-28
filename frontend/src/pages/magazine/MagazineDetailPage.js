@@ -75,17 +75,7 @@ function MagazineDetailPage() {
           </div>
         ) : magazine ? (
           <article className="magazine-article">
-            {magazine.thumbnail ? (
-              <div className="magazine-article-cover">
-                <img src={magazine.thumbnail} alt="" />
-              </div>
-            ) : (
-              <div className="magazine-article-cover magazine-article-cover-empty">
-                <span>{magazine.category || 'MAGAZINE'}</span>
-              </div>
-            )}
-
-            <div className="magazine-article-content">
+            <header className="magazine-article-content">
               <div className="magazine-article-meta">
                 <span className="magazine-article-category">
                   {magazine.category || '미분류'}
@@ -100,11 +90,19 @@ function MagazineDetailPage() {
               <h1>{magazine.title}</h1>
 
               <div className="magazine-article-byline">
-                <time dateTime={magazine.createdAt}>
+                <time dateTime={magazine.magazineDate || magazine.createdAt}>
                   {magazine.magazineDate || magazine.createdAt?.split('T')[0] || '작성일 미정'}
                 </time>
                 <span>조회 {magazine.viewCount?.toLocaleString() || 0}</span>
               </div>
+
+            </header>
+
+            {magazine.thumbnail && (
+              <div className="magazine-article-cover">
+                <img src={magazine.thumbnail} alt="" />
+              </div>
+            )}
 
               <div className="magazine-article-body">
                 {magazine.content ? (
@@ -118,7 +116,6 @@ function MagazineDetailPage() {
                   '등록된 내용이 없습니다.'
                 )}
               </div>
-            </div>
           </article>
         ) : null}
       </div>
