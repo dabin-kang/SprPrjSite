@@ -435,6 +435,7 @@
    PROJECT CARDS
 ========================================================= */
 
+/* 메인 프로젝트: 데스크톱 3열, 태블릿 2열, 모바일 1열 */
 .preview-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
