@@ -2,10 +2,12 @@ package com.sprevn.controller;
 
 import com.sprevn.dto.ApiResponse;
 import com.sprevn.entity.Magazine;
+import com.sprevn.security.CustomUserDetails;
 import com.sprevn.service.MagazineService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,17 +25,15 @@ public class MagazineController {
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(required = false) String category) {
-        List<Magazine> magazines;
-        if (category != null && !category.isBlank()) {
-            magazines = magazineService.getMagazinesByCategory(category, page, size);
-        } else {
-                magazines = magazineService.getPublishedMagazines(page, size);
-        }
+        List<Magazine> magazines = category != null && !category.isBlank()
+                ? magazineService.getMagazinesByCategory(category, page, size)
+                : magazineService.getPublishedMagazines(page, size);
+        int total = category == null || category.isBlank()
+                ? magazineService.getPublishedCount()
+                : magazineService.getPublishedCountByCategory(category);
         return ResponseEntity.ok(ApiResponse.success(Map.of(
                 "magazines", magazines,
-                    "total", category == null || category.isBlank()
-                            ? magazineService.getPublishedCount()
-                            : magazineService.getPublishedCountByCategory(category),
+                "total", total,
                 "page", page,
                 "size", size)));
     }
@@ -41,21 +41,42 @@ public class MagazineController {
     @GetMapping("/admin")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<Map<String, Object>>> getAdminMagazines(
-                @RequestParam(defaultValue = "1") int page,
-                @RequestParam(defaultValue = "20") int size) {
-            return ResponseEntity.ok(ApiResponse.success(Map.of(
-                    "magazines", magazineService.getAllMagazines(page, size),
-                    "total", magazineService.getTotalCount(),
-                    "page", page,
-                    "size", size)));
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return ResponseEntity.ok(ApiResponse.success(Map.of(
+                "magazines", magazineService.getAllMagazines(page, size),
+                "total", magazineService.getTotalCount(),
+                "page", page,
+                "size", size)));
     }
 
     @GetMapping("/admin/{magazineId}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<ApiResponse<Magazine>> getAdminMagazine(
-                @PathVariable Long magazineId) {
-            return ResponseEntity.ok(ApiResponse.success(
-                    magazineService.getAdminMagazine(magazineId)));
+    public ResponseEntity<ApiResponse<Magazine>> getAdminMagazine(@PathVariable Long magazineId) {
+        return ResponseEntity.ok(ApiResponse.success(magazineService.getAdminMagazine(magazineId)));
+    }
+
+    @GetMapping("/mine")
+    @PreAuthorize("hasAnyRole('ADMIN', 'EDITOR')")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> getMyMagazines(
+            @AuthenticationPrincipal CustomUserDetails principal,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        Long userId = principal.getUser().getUserId();
+        return ResponseEntity.ok(ApiResponse.success(Map.of(
+                "magazines", magazineService.getMyMagazines(userId, page, size),
+                "total", magazineService.getMyMagazineCount(userId),
+                "page", page,
+                "size", size)));
+    }
+
+    @GetMapping("/mine/{magazineId}")
+    @PreAuthorize("hasAnyRole('ADMIN', 'EDITOR')")
+    public ResponseEntity<ApiResponse<Magazine>> getMyMagazine(
+            @PathVariable Long magazineId,
+            @AuthenticationPrincipal CustomUserDetails principal) {
+        return ResponseEntity.ok(ApiResponse.success(
+                magazineService.getMyMagazine(magazineId, principal.getUser().getUserId())));
     }
 
     @GetMapping("/{magazineId}")
@@ -64,24 +85,35 @@ public class MagazineController {
     }
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<ApiResponse<Long>> createMagazine(@RequestBody Magazine magazine) {
-        Long magazineId = magazineService.createMagazine(magazine);
+    @PreAuthorize("hasAnyRole('ADMIN', 'EDITOR')")
+    public ResponseEntity<ApiResponse<Long>> createMagazine(
+            @RequestBody Magazine magazine,
+            @AuthenticationPrincipal CustomUserDetails principal) {
+        Long magazineId = magazineService.createMagazine(magazine, principal.getUser().getUserId());
         return ResponseEntity.ok(ApiResponse.success("매거진이 등록되었습니다", magazineId));
     }
 
     @PutMapping("/{magazineId}")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<ApiResponse<Void>> updateMagazine(@PathVariable Long magazineId, @RequestBody Magazine magazine) {
+    @PreAuthorize("hasAnyRole('ADMIN', 'EDITOR')")
+    public ResponseEntity<ApiResponse<Void>> updateMagazine(
+            @PathVariable Long magazineId,
+            @RequestBody Magazine magazine,
+            @AuthenticationPrincipal CustomUserDetails principal) {
         magazine.setMagazineId(magazineId);
-        magazineService.updateMagazine(magazine);
+        boolean admin = principal.getAuthorities().stream()
+                .anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
+        magazineService.updateMagazine(magazine, principal.getUser().getUserId(), admin);
         return ResponseEntity.ok(ApiResponse.success("매거진이 수정되었습니다", null));
     }
 
     @DeleteMapping("/{magazineId}")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<ApiResponse<Void>> deleteMagazine(@PathVariable Long magazineId) {
-        magazineService.deleteMagazine(magazineId);
+    @PreAuthorize("hasAnyRole('ADMIN', 'EDITOR')")
+    public ResponseEntity<ApiResponse<Void>> deleteMagazine(
+            @PathVariable Long magazineId,
+            @AuthenticationPrincipal CustomUserDetails principal) {
+        boolean admin = principal.getAuthorities().stream()
+                .anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
+        magazineService.deleteMagazine(magazineId, principal.getUser().getUserId(), admin);
         return ResponseEntity.ok(ApiResponse.success("매거진이 삭제되었습니다", null));
     }
 }
