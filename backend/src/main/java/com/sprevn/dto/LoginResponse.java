@@ -17,6 +17,7 @@ public class LoginResponse {
     private String pname;
     private String email;
     private Integer status;
+    private String role;
 
     public static LoginResponse of(String token, com.sprevn.entity.User user) {
         return LoginResponse.builder()
@@ -27,6 +28,8 @@ public class LoginResponse {
                 .pname(user.getPname())
                 .email(user.getEmail())
                 .status(user.getStatus())
+                .role("admin".equalsIgnoreCase(user.getId()) ? "ADMIN" :
+                        ("EDITOR".equalsIgnoreCase(user.getRole()) ? "EDITOR" : "MEMBER"))
                 .build();
     }
 }
