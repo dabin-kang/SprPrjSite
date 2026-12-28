@@ -11,6 +11,7 @@ const EMPTY_MAGAZINE = {
   category: '',
   thumbnail: '',
   status: '0',
+  magazineDate: new Date().toISOString().slice(0, 10),
 };
 
 const CATEGORIES = ['비즈니스', '일상', '아이디어'];
@@ -41,6 +42,7 @@ function MagazinesTab({ editorMode = false }) {
       category: magazine.category || '',
       thumbnail: magazine.thumbnail || '',
       status: String(magazine.status ?? 0),
+      magazineDate: magazine.magazineDate || magazine.createdAt?.slice(0, 10) || new Date().toISOString().slice(0, 10),
     });
     setFormError('');
     setFormOpen(true);
@@ -58,6 +60,7 @@ function MagazinesTab({ editorMode = false }) {
       category: form.category || null,
       thumbnail: form.thumbnail.trim() || null,
       status: Number(form.status),
+      magazineDate: form.magazineDate,
     };
     try {
       if (editingId === null) {
@@ -177,6 +180,15 @@ function MagazinesTab({ editorMode = false }) {
               />
             </Field>
             <div className="admin-form-grid">
+              <Field label="게시 날짜">
+                <input
+                  className="form-control"
+                  type="date"
+                  required
+                  value={form.magazineDate}
+                  onChange={(e) => setForm({ ...form, magazineDate: e.target.value })}
+                />
+              </Field>
               <Field label="카테고리">
                 <select
                   className="form-control"
