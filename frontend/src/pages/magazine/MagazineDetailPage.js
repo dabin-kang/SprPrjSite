@@ -100,7 +100,7 @@ function MagazineDetailPage() {
 
               <div className="magazine-article-byline">
                 <time dateTime={magazine.createdAt}>
-                  {magazine.createdAt?.split('T')[0] || '작성일 미정'}
+                  {magazine.magazineDate || magazine.createdAt?.split('T')[0] || '작성일 미정'}
                 </time>
                 <span>조회 {magazine.viewCount?.toLocaleString() || 0}</span>
               </div>
