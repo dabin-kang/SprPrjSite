@@ -32,6 +32,19 @@ public class MagazineService {
         return magazineMapper.countAll();
     }
 
+    public List<Magazine> getMyMagazines(Long userId, int page, int size) {
+        return magazineMapper.findByCreator(userId, getOffset(page, size), size);
+    }
+
+    public int getMyMagazineCount(Long userId) {
+        return magazineMapper.countByCreator(userId);
+    }
+
+    public Magazine getMyMagazine(Long magazineId, Long userId) {
+        return magazineMapper.findByMagazineIdAndCreator(magazineId, userId)
+                .orElseThrow(() -> new IllegalArgumentException("본인이 작성한 매거진을 찾을 수 없습니다."));
+    }
+
     public int getPublishedCount() {
         return magazineMapper.countPublished();
     }
@@ -59,8 +72,9 @@ public class MagazineService {
         return magazineMapper.findByCategory(category, getOffset(page, size), size);
     }
 
-    public Long createMagazine(Magazine magazine) {
+    public Long createMagazine(Magazine magazine, Long creatorId) {
         validate(magazine);
+        magazine.setCreatedBy(creatorId);
         int inserted = magazineMapper.insert(magazine);
         if (inserted != 1 || magazine.getMagazineId() == null) {
             throw new IllegalStateException("매거진 등록 결과 ID를 확인할 수 없습니다.");
@@ -68,15 +82,30 @@ public class MagazineService {
         return magazine.getMagazineId();
     }
 
-    public void updateMagazine(Magazine magazine) {
-        getAdminMagazine(magazine.getMagazineId());
+    public void updateMagazine(Magazine magazine, Long userId, boolean admin) {
+        if (admin) {
+            getAdminMagazine(magazine.getMagazineId());
+            validate(magazine);
+            magazineMapper.update(magazine);
+            return;
+        }
+        getMyMagazine(magazine.getMagazineId(), userId);
         validate(magazine);
-        magazineMapper.update(magazine);
+        magazine.setCreatedBy(userId);
+        if (magazineMapper.updateOwned(magazine) != 1) {
+            throw new IllegalArgumentException("본인이 작성한 매거진만 수정할 수 있습니다.");
+        }
     }
 
-    public void deleteMagazine(Long magazineId) {
-        getAdminMagazine(magazineId);
-        magazineMapper.delete(magazineId);
+    public void deleteMagazine(Long magazineId, Long userId, boolean admin) {
+        if (admin) {
+            getAdminMagazine(magazineId);
+            magazineMapper.delete(magazineId);
+            return;
+        }
+        if (magazineMapper.deleteOwned(magazineId, userId) != 1) {
+            throw new IllegalArgumentException("본인이 작성한 매거진만 삭제할 수 있습니다.");
+        }
     }
 
     private void validate(Magazine magazine) {
