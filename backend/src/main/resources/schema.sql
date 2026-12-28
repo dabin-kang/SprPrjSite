@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS spr_sign (
     address     VARCHAR(500)    NULL                     COMMENT '주소',
     password    VARCHAR(255)    NOT NULL                 COMMENT '비밀번호 (BCrypt)',
     status      TINYINT         NOT NULL DEFAULT 1       COMMENT '상태 (1:활성, 0:비활성, 2:정지)',
+    role        VARCHAR(20)     NOT NULL DEFAULT 'MEMBER' COMMENT '권한 (ADMIN/EDITOR/MEMBER)',
     created_at  DATETIME        NOT NULL DEFAULT NOW()   COMMENT '가입일시',
     coming      DATETIME        NULL                     COMMENT '마지막 로그인 일시',
     PRIMARY KEY (user_id),
@@ -118,7 +119,7 @@ CREATE TABLE IF NOT EXISTS spr_magazine (
 -- ====================================
 -- 초기 관리자 계정 삽입 (password: admin1234)
 -- ====================================
-INSERT INTO spr_sign (id, pname, email, gender, phone_number, birthday, address, password, status, created_at)
+INSERT INTO spr_sign (id, pname, email, gender, phone_number, birthday, address, password, status, role, created_at)
 VALUES (
     'admin',
     '관리자',
@@ -129,5 +130,6 @@ VALUES (
     '서울특별시',
     '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBpwTpyuI.Azou',
     1,
+    'ADMIN',
     NOW()
 );
