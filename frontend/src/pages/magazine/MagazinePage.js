@@ -27,13 +27,16 @@ function MagazinePage() {
   const [retryCount, setRetryCount] = useState(0);
   const [total, setTotal] = useState(0);
   const [category, setCategory] = useState('');
+  const [year, setYear] = useState('');
+  const [month, setMonth] = useState('');
+  const [years, setYears] = useState([]);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
     setError('');
 
-    magazineApi.getMagazines(page, PAGE_SIZE, category)
+    magazineApi.getMagazines(page, PAGE_SIZE, category, year, month)
       .then((response) => {
         const data = response?.data;
         if (!Array.isArray(data?.magazines) || !Number.isFinite(data?.total)) {
@@ -58,7 +61,7 @@ function MagazinePage() {
     return () => {
       active = false;
     };
-  }, [page, category, retryCount]);
+  }, [page, category, year, month, retryCount]);
 
   const handleCategoryChange = (nextCategory) => {
     setCategory(nextCategory === '전체' ? '' : nextCategory);
@@ -66,6 +69,12 @@ function MagazinePage() {
   };
 
   const totalPages = Math.ceil(total / PAGE_SIZE);
+
+  useEffect(() => {
+    magazineApi.getPublishedYears()
+      .then((response) => setYears(Array.isArray(response?.data) ? response.data : []))
+      .catch(() => setYears([]));
+  }, []);
 
   return (
     <div className="magazine-page">
@@ -78,6 +87,29 @@ function MagazinePage() {
 
       <section className="section">
         <div className="container">
+          <div className="magazine-archive-filter" aria-label="매거진 연월 검색">
+            <label>
+              <span>연도</span>
+              <select value={year} onChange={(e) => { setYear(e.target.value); setPage(1); }}>
+                <option value="">전체 연도</option>
+                {years.map((item) => <option key={item} value={item}>{item}년</option>)}
+              </select>
+            </label>
+            <label>
+              <span>월</span>
+              <select value={month} onChange={(e) => { setMonth(e.target.value); setPage(1); }}>
+                <option value="">전체 월</option>
+                {Array.from({ length: 12 }, (_, index) => index + 1).map((item) => (
+                  <option key={item} value={item}>{item}월</option>
+                ))}
+              </select>
+            </label>
+            {(year || month) && (
+              <button type="button" onClick={() => { setYear(''); setMonth(''); setPage(1); }}>
+                날짜 초기화
+              </button>
+            )}
+          </div>
           <div className="category-filter" aria-label="매거진 카테고리">
             {CATEGORIES.map((item) => {
               const active = (item === '전체' && !category) || category === item;
@@ -126,7 +158,7 @@ function MagazinePage() {
                       <div className="mag-meta">
                         <span>조회 {magazine.viewCount?.toLocaleString() || 0}</span>
                         <time dateTime={magazine.createdAt}>
-                          {magazine.createdAt?.split('T')[0] || '날짜 미정'}
+                          {magazine.magazineDate || magazine.createdAt?.split('T')[0] || '날짜 미정'}
                         </time>
                       </div>
                     </div>
