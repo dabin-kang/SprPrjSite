@@ -25,8 +25,8 @@ public interface UserMapper {
     int countAll();
 
     @Insert("""
-        INSERT INTO spr_sign (id, pname, email, gender, phone_number, birthday, address, password, status, created_at)
-        VALUES (#{id}, #{pname}, #{email}, #{gender}, #{phoneNumber}, #{birthday}, #{address}, #{password}, 1, NOW())
+        INSERT INTO spr_sign (id, pname, email, gender, phone_number, birthday, address, password, status, role, created_at)
+        VALUES (#{id}, #{pname}, #{email}, #{gender}, #{phoneNumber}, #{birthday}, #{address}, #{password}, 1, 'MEMBER', NOW())
     """)
     @Options(useGeneratedKeys = true, keyProperty = "userId")
     int insert(User user);
@@ -38,6 +38,9 @@ public interface UserMapper {
         WHERE user_id = #{userId}
     """)
     int update(User user);
+
+    @Update("UPDATE spr_sign SET role = #{role} WHERE user_id = #{userId}")
+    int updateRole(@Param("userId") Long userId, @Param("role") String role);
 
     @Update("UPDATE spr_sign SET status = #{status} WHERE user_id = #{userId}")
     int updateStatus(@Param("userId") Long userId, @Param("status") Integer status);
