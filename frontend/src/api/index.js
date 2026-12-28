@@ -129,6 +129,8 @@ export const magazineApi = {
   getAdminMagazines: (page = 1, size = 20) =>
     api.get(`/magazines/admin?page=${page}&size=${size}`),
   getAdminMagazine: (id) => api.get(`/magazines/admin/${id}`),
+  getMyMagazines: (page = 1, size = 20) => api.get(`/magazines/mine?page=${page}&size=${size}`),
+  getMyMagazine: (id) => api.get(`/magazines/mine/${id}`),
   getMagazine: (id) => api.get(`/magazines/${id}`),
   createMagazine: (data) => api.post('/magazines', data),
   updateMagazine: (id, data) => api.put(`/magazines/${id}`, data),
@@ -142,6 +144,7 @@ export const adminApi = {
   createUser: (data) => api.post('/admin/users', data),
   updateUser: (id, data) => api.put(`/admin/users/${id}`, data),
   updateUserStatus: (id, status) => api.patch(`/admin/users/${id}/status`, { status }),
+  updateUserRole: (id, role) => api.patch(`/admin/users/${id}/role`, { role }),
   deleteUser: (id) => api.delete(`/admin/users/${id}`),
   getStats: () => api.get('/admin/stats'),
 };
