@@ -24,7 +24,7 @@ class MagazineServiceTest {
         });
 
         Long magazineId = magazineService.createMagazine(
-                Magazine.builder().title("새 매거진").status(0).build());
+                Magazine.builder().title("새 매거진").status(0).build(), 1L);
 
         assertEquals(42L, magazineId);
     }
@@ -34,6 +34,6 @@ class MagazineServiceTest {
         when(magazineMapper.insert(any(Magazine.class))).thenReturn(1);
 
         assertThrows(IllegalStateException.class, () -> magazineService.createMagazine(
-                Magazine.builder().title("새 매거진").status(0).build()));
+                Magazine.builder().title("새 매거진").status(0).build(), 1L));
     }
 }
