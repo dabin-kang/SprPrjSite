@@ -895,3 +895,123 @@
   font-size: 0.85rem;
   text-align: center;
 }
+
+
+/* Admin area — aligned with the public warm butter theme */
+.admin-page {
+  background: #F7F5ED;
+  color: #38372F;
+}
+
+.admin-sidebar {
+  background: #454438;
+  box-shadow: 6px 0 24px rgba(65, 59, 38, 0.08);
+}
+
+.admin-brand-mark {
+  background: linear-gradient(145deg, #E9DDAE, #D8C98F);
+  color: #454438;
+  box-shadow: 0 6px 16px rgba(216, 201, 143, 0.2);
+}
+
+.admin-nav-item.active {
+  background: #D8C98F;
+  border-color: #D8C98F;
+  color: #38372F;
+  box-shadow: 0 6px 16px rgba(216, 201, 143, 0.18);
+}
+
+.admin-nav-item.active .admin-nav-index,
+.admin-nav-item.active .admin-nav-arrow {
+  color: #625B43;
+}
+
+.admin-content {
+  background: #F7F5ED;
+}
+
+.admin-topbar,
+.admin-panel-header,
+.admin-page .table-wrap,
+.admin-page .admin-editor,
+.admin-welcome,
+.stat-card {
+  background: #FFFDF7;
+  border-color: #E5E0D1;
+}
+
+.admin-topbar {
+  border-bottom-color: #E5E0D1;
+}
+
+.admin-topbar h1,
+.admin-panel-header h2,
+.admin-welcome h2,
+.admin-welcome h3,
+.admin-editor h3 {
+  color: #454438;
+}
+
+.admin-profile-avatar {
+  background: #F0EAD5;
+  color: #786A42;
+}
+
+.admin-page .form-control:focus {
+  border-color: #B7A66D;
+  box-shadow: 0 0 0 3px rgba(216, 201, 143, 0.25);
+}
+
+.admin-page .table thead th {
+  background: #EEE8D5;
+  color: #5B594B;
+  border-bottom-color: #E5E0D1;
+}
+
+.admin-page .table tbody td {
+  border-color: #EEEADD;
+  color: #5B594B;
+}
+
+.admin-page .table tbody tr:hover {
+  background: #FAF7EC;
+}
+
+.admin-page .btn-primary {
+  background: #D8C98F;
+  border-color: #D8C98F;
+  color: #38372F;
+}
+
+.admin-page .btn-primary:hover {
+  background: #C7B779;
+  border-color: #C7B779;
+}
+
+.admin-page .btn-secondary {
+  background: #FFFDF7;
+  border-color: #D9D3C1;
+  color: #454438;
+}
+
+.admin-page .btn-danger {
+  background: #A75D50;
+  border-color: #A75D50;
+}
+
+.admin-page .btn-danger:hover {
+  background: #8F4D42;
+  border-color: #8F4D42;
+}
+
+.magazine-thumbnail-empty {
+  background: #F7F5ED;
+  border-color: #D9D3C1;
+  color: #777466;
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    background: #454438;
+  }
+}
