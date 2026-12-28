@@ -78,3 +78,36 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Unified warm footer */
+.footer {
+  background: #EDE6D2;
+  color: #5B594B;
+  padding: 42px 0 22px;
+  border-top: 1px solid #E2D9C0;
+}
+
+.footer-logo {
+  color: #454438;
+}
+
+.footer-desc,
+.footer-links a {
+  color: #777466;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+  color: #454438;
+  border-bottom-color: #DCD3BA;
+}
+
+.footer-links a:hover {
+  color: #8B7B4B;
+}
+
+.footer-bottom {
+  border-top-color: #DCD3BA;
+  color: #777466;
+}
