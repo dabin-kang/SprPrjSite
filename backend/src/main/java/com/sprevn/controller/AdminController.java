@@ -64,6 +64,14 @@ public class AdminController {
         return ResponseEntity.ok(ApiResponse.success("회원 정보가 수정되었습니다", null));
     }
 
+    @PatchMapping("/users/{userId}/role")
+    public ResponseEntity<ApiResponse<Void>> updateUserRole(
+            @PathVariable Long userId,
+            @RequestBody Map<String, String> body) {
+        userService.updateUserRole(userId, body.get("role"));
+        return ResponseEntity.ok(ApiResponse.success("회원 권한이 변경되었습니다", null));
+    }
+
     @PatchMapping("/users/{userId}/status")
     public ResponseEntity<ApiResponse<Void>> updateUserStatus(
             @PathVariable Long userId,
