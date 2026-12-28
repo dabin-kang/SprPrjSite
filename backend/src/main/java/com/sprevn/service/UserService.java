@@ -132,6 +132,18 @@ public class UserService {
                 ));
     }
 
+    // 에디터 권한은 관리자가 직접 승인하거나 회수합니다.
+    public void updateUserRole(Long userId, String role) {
+        User user = getUserById(userId);
+        if ("admin".equalsIgnoreCase(user.getId())) {
+            throw new IllegalArgumentException("관리자 계정의 권한은 변경할 수 없습니다.");
+        }
+        if (!"MEMBER".equals(role) && !"EDITOR".equals(role)) {
+            throw new IllegalArgumentException("회원 권한은 MEMBER 또는 EDITOR만 지정할 수 있습니다.");
+        }
+        userMapper.updateRole(userId, role);
+    }
+
     // 사용자 상태 변경
     public void updateUserStatus(Long userId, Integer status) {
         User user = getUserById(userId);
