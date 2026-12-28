@@ -80,7 +80,7 @@ public interface MagazineMapper {
     @Update("""
         UPDATE spr_magazine
         SET title = #{title}, content = #{content}, category = #{category},
-            thumbnail = #{thumbnail}, status = #{status}
+            thumbnail = #{thumbnail}, magazine_date = #{magazineDate}, status = #{status}
         WHERE magazine_id = #{magazineId} AND created_by = #{createdBy}
     """)
     int updateOwned(Magazine magazine);
