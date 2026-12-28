@@ -1,3 +1,38 @@
+
+.magazine-archive-filter {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.magazine-archive-filter label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--text-gray);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.magazine-archive-filter select {
+  min-width: 132px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-white);
+  color: inherit;
+}
+.magazine-archive-filter button {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+@media (max-width: 580px) {
+  .magazine-archive-filter { align-items: stretch; }
+  .magazine-archive-filter label { flex: 1; min-width: 120px; }
+}
 .category-filter {
   display: flex;
   gap: 10px;
