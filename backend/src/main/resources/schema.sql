@@ -105,6 +105,7 @@ CREATE TABLE IF NOT EXISTS spr_magazine (
     content     TEXT            NULL                     COMMENT '내용',
     category    VARCHAR(100)    NULL                     COMMENT '카테고리',
     thumbnail   VARCHAR(500)    NULL                     COMMENT '썸네일 URL',
+    magazine_date DATE          NULL                     COMMENT '게시 날짜',
     view_count  INT             NOT NULL DEFAULT 0       COMMENT '조회수',
     status      TINYINT         NOT NULL DEFAULT 1       COMMENT '상태',
     created_by  BIGINT          NULL                     COMMENT '작성자 user_id',
