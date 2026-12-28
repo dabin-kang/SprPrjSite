@@ -142,3 +142,63 @@
   .hamburger { display: flex; }
   .mobile-menu { display: block; }
 }
+
+
+/* Unified light header */
+.header {
+  background: rgba(247, 245, 237, 0.94);
+  border-bottom: 1px solid #E5E0D1;
+  box-shadow: 0 4px 18px rgba(65, 59, 38, 0.045);
+}
+
+.logo {
+  color: #454438;
+}
+
+.logo-sp {
+  color: #9A8955;
+}
+
+.nav-link {
+  color: #777466;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #38372F;
+  background: #EEE8D5;
+}
+
+.nav-link.active {
+  color: #7F7044;
+}
+
+.user-name {
+  color: #5B594B;
+}
+
+.hamburger span {
+  background: #454438;
+}
+
+.hamburger:hover {
+  background: #EEE8D5;
+}
+
+.mobile-menu {
+  background: #F7F5ED;
+  border-top-color: #E5E0D1;
+}
+
+.mobile-nav-link {
+  color: #5B594B;
+}
+
+.mobile-nav-link:hover {
+  background: #EEE8D5;
+  color: #38372F;
+}
+
+.mobile-auth {
+  border-top-color: #E5E0D1;
+}
