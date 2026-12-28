@@ -90,6 +90,15 @@ function UsersTab() {
     }
   };
 
+  const changeRole = async (user, role) => {
+    try {
+      await adminApi.updateUserRole(user.userId, role);
+      await list.reload();
+    } catch (error) {
+      list.setError(getErrorMessage(error, '회원 권한을 변경하지 못했습니다.'));
+    }
+  };
+
   const deleteUser = async (user) => {
     if (!window.confirm(`${user.id} 회원을 삭제할까요?`)) return;
     try {
@@ -213,7 +222,7 @@ function UsersTab() {
         <div className="table-wrap">
           <table className="table">
             <thead>
-              <tr><th>ID</th><th>아이디</th><th>이름</th><th>이메일</th><th>상태</th><th>가입일</th><th>관리</th></tr>
+              <tr><th>ID</th><th>아이디</th><th>이름</th><th>이메일</th><th>권한</th><th>상태</th><th>가입일</th><th>관리</th></tr>
             </thead>
             <tbody>
               {list.rows.map((user) => (
@@ -222,10 +231,17 @@ function UsersTab() {
                   <td>{user.id}</td>
                   <td>{user.pname}</td>
                   <td>{user.email}</td>
+                  <td>{user.id === 'admin' ? '관리자' : user.role === 'EDITOR' ? '에디터' : '일반 회원'}</td>
                   <td>{user.status === 1 ? '활성' : user.status === 2 ? '정지' : '비활성'}</td>
                   <td>{user.createdAt ? String(user.createdAt).split('T')[0] : '-'}</td>
                   <td>
                     <div className="action-buttons">
+                      {user.id !== 'admin' && (
+                        <button type="button" className="btn btn-sm btn-secondary"
+                          onClick={() => changeRole(user, user.role === 'EDITOR' ? 'MEMBER' : 'EDITOR')}>
+                          {user.role === 'EDITOR' ? '에디터 해제' : '에디터 승인'}
+                        </button>
+                      )}
                       <button type="button" className="btn btn-sm btn-primary" onClick={() => openEdit(user)}>수정</button>
                       {user.id !== 'admin' && user.status !== 1 && (
                         <button type="button" className="btn btn-sm btn-secondary" onClick={() => changeStatus(user, 1)}>활성화</button>
