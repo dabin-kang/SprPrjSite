@@ -23,6 +23,7 @@ public class User {
     private String address;
     private String password;
     private Integer status;
+    private String role;
     private LocalDateTime createdAt;
     private LocalDateTime coming;
 }
