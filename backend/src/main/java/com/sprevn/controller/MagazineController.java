@@ -24,18 +24,21 @@ public class MagazineController {
     public ResponseEntity<ApiResponse<Map<String, Object>>> getMagazines(
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size,
-            @RequestParam(required = false) String category) {
-        List<Magazine> magazines = category != null && !category.isBlank()
-                ? magazineService.getMagazinesByCategory(category, page, size)
-                : magazineService.getPublishedMagazines(page, size);
-        int total = category == null || category.isBlank()
-                ? magazineService.getPublishedCount()
-                : magazineService.getPublishedCountByCategory(category);
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) Integer year,
+            @RequestParam(required = false) Integer month) {
+        List<Magazine> magazines = magazineService.getPublishedMagazines(page, size, category, year, month);
+        int total = magazineService.getPublishedCount(category, year, month);
         return ResponseEntity.ok(ApiResponse.success(Map.of(
                 "magazines", magazines,
                 "total", total,
                 "page", page,
                 "size", size)));
+    }
+
+    @GetMapping("/years")
+    public ResponseEntity<ApiResponse<List<Integer>>> getPublishedYears() {
+        return ResponseEntity.ok(ApiResponse.success(magazineService.getPublishedYears()));
     }
 
     @GetMapping("/admin")
