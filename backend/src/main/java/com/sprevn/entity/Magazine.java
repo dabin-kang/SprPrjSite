@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Data
@@ -20,5 +21,6 @@ public class Magazine {
     private Integer viewCount;
     private Integer status;
     private Long createdBy;
+    private LocalDate magazineDate;
     private LocalDateTime createdAt;
 }
