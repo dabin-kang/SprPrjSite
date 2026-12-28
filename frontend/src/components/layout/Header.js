@@ -4,7 +4,7 @@ import { useAuth } from '../../hooks/useAuth';
 import './Header.css';
 
 function Header() {
-  const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const { user, isAuthenticated, isAdmin, isEditor, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -53,9 +53,9 @@ function Header() {
           {isAuthenticated ? (
             <div className="user-menu">
               <span className="user-name">{user.pname}님</span>
-              {isAdmin && (
-                <Link to="/admin" className="btn btn-sm btn-dark" onClick={() => setMenuOpen(false)}>
-                  관리자
+              {(isAdmin || isEditor) && (
+                <Link to={isAdmin ? "/admin" : "/editor"} className="btn btn-sm btn-dark" onClick={() => setMenuOpen(false)}>
+                  {isAdmin ? "관리자" : "에디터"}
                 </Link>
               )}
               <button className="btn btn-sm btn-secondary" onClick={handleLogout}>
@@ -92,8 +92,8 @@ function Header() {
           <div className="mobile-auth">
             {isAuthenticated ? (
               <>
-                {isAdmin && (
-                  <Link to="/admin" className="btn btn-sm btn-dark" onClick={() => setMenuOpen(false)}>관리자</Link>
+                {(isAdmin || isEditor) && (
+                  <Link to={isAdmin ? "/admin" : "/editor"} className="btn btn-sm btn-dark" onClick={() => setMenuOpen(false)}>{isAdmin ? "관리자" : "에디터"}</Link>
                 )}
                 <button className="btn btn-sm btn-secondary" onClick={handleLogout}>로그아웃</button>
               </>
