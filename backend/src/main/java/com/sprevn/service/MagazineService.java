@@ -81,10 +81,6 @@ public class MagazineService {
                 .orElseThrow(() -> new IllegalArgumentException("매거진을 찾을 수 없습니다"));
     }
 
-    public List<Magazine> getMagazinesByCategory(String category, int page, int size) {
-        return magazineMapper.findByCategory(category, getOffset(page, size), size);
-    }
-
     public Long createMagazine(Magazine magazine, Long creatorId) {
         validate(magazine);
         if (magazine.getMagazineDate() == null) {
