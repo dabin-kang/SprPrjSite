@@ -124,8 +124,14 @@ export const lanternApi = {
 
 // Magazine API
 export const magazineApi = {
-  getMagazines: (page = 1, size = 9, category = '') =>
-    api.get(`/magazines?page=${page}&size=${size}${category ? `&category=${category}` : ''}`),
+  getMagazines: (page = 1, size = 9, category = '', year = '', month = '') => {
+    const params = new URLSearchParams({ page, size });
+    if (category) params.set('category', category);
+    if (year) params.set('year', year);
+    if (month) params.set('month', month);
+    return api.get(`/magazines?${params.toString()}`);
+  },
+  getPublishedYears: () => api.get('/magazines/years'),
   getAdminMagazines: (page = 1, size = 20) =>
     api.get(`/magazines/admin?page=${page}&size=${size}`),
   getAdminMagazine: (id) => api.get(`/magazines/admin/${id}`),
