@@ -15,10 +15,10 @@ const EMPTY_MAGAZINE = {
 
 const CATEGORIES = ['비즈니스', '일상', '아이디어'];
 
-function MagazinesTab() {
+function MagazinesTab({ editorMode = false }) {
   const navigate = useNavigate();
   const contentEditorRef = useRef(null);
-  const list = useAdminList(magazineApi.getAdminMagazines, 'magazines');
+  const list = useAdminList(editorMode ? magazineApi.getMyMagazines : magazineApi.getAdminMagazines, 'magazines');
   const [form, setForm] = useState(EMPTY_MAGAZINE);
   const [editingId, setEditingId] = useState(null);
   const [formOpen, setFormOpen] = useState(false);
@@ -146,8 +146,8 @@ function MagazinesTab() {
     <section>
       <div className="admin-panel-header">
         <div>
-          <h2>매거진 관리</h2>
-          <p>총 {list.total}개</p>
+          <h2>{editorMode ? '내 매거진 관리' : '매거진 관리'}</h2>
+          <p>{editorMode ? '본인이 작성한 매거진만 표시됩니다.' : `총 ${list.total}개`}</p>
         </div>
         <button type="button" className="btn btn-primary" onClick={openCreate}>
           매거진 등록
