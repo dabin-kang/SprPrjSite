@@ -15,16 +15,18 @@ import InquiryPage from './pages/inquiry/InquiryPage';
 import MagazinePage from './pages/magazine/MagazinePage';
 import MagazineDetailPage from './pages/magazine/MagazineDetailPage';
 import AdminPage from './pages/admin/AdminPage';
+import MagazinesTab from './pages/admin/MagazinesTab';
 import CheckPage from './pages/check/CheckPage';
 import AboutPage from './pages/about/about';
 import LanternPage from './pages/lantern/LanternPage';
 
 
 // 인증 필요한 라우트 가드
-function PrivateRoute({ children, adminOnly = false }) {
-  const { isAuthenticated, isAdmin } = useAuth();
+function PrivateRoute({ children, adminOnly = false, editorAllowed = false }) {
+  const { isAuthenticated, isAdmin, isEditor } = useAuth();
   if (!isAuthenticated) return <Navigate to="/login" replace />;
   if (adminOnly && !isAdmin) return <Navigate to="/" replace />;
+  if (editorAllowed && !isAdmin && !isEditor) return <Navigate to="/" replace />;
   return children;
 }
 
@@ -59,6 +61,7 @@ function AppRoutes() {
 
         {/* 관리자 전용 */}
         <Route path="admin" element={<PrivateRoute adminOnly><AdminPage /></PrivateRoute>} />
+        <Route path="editor" element={<PrivateRoute editorAllowed><div className="admin-page"><main className="admin-content"><div className="admin-body"><MagazinesTab editorMode /></div></main></div></PrivateRoute>} />
 
         {/* 404 처리 */}
         <Route path="*" element={<Navigate to="/" replace />} />
