@@ -88,24 +88,60 @@ function MagazinePage() {
       <section className="section">
         <div className="container">
           <div className="magazine-archive-filter" aria-label="매거진 연월 검색">
-            <label>
-              <span>연도</span>
-              <select value={year} onChange={(e) => { setYear(e.target.value); setPage(1); }}>
-                <option value="">전체 연도</option>
-                {years.map((item) => <option key={item} value={item}>{item}년</option>)}
-              </select>
-            </label>
-            <label>
-              <span>월</span>
-              <select value={month} onChange={(e) => { setMonth(e.target.value); setPage(1); }}>
-                <option value="">전체 월</option>
-                {Array.from({ length: 12 }, (_, index) => index + 1).map((item) => (
-                  <option key={item} value={item}>{item}월</option>
+            <div className="archive-filter-group">
+              <span className="archive-filter-label">연도</span>
+              <div className="archive-filter-buttons">
+                <button
+                  type="button"
+                  className={year === '' ? 'archive-filter-btn active' : 'archive-filter-btn'}
+                  aria-pressed={year === ''}
+                  onClick={() => { setYear(''); setPage(1); }}
+                >
+                  전체
+                </button>
+                {years.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    className={String(year) === String(item) ? 'archive-filter-btn active' : 'archive-filter-btn'}
+                    aria-pressed={String(year) === String(item)}
+                    onClick={() => { setYear(String(item)); setPage(1); }}
+                  >
+                    {item}년
+                  </button>
                 ))}
-              </select>
-            </label>
+              </div>
+            </div>
+            <div className="archive-filter-group">
+              <span className="archive-filter-label">월</span>
+              <div className="archive-filter-buttons">
+                <button
+                  type="button"
+                  className={month === '' ? 'archive-filter-btn active' : 'archive-filter-btn'}
+                  aria-pressed={month === ''}
+                  onClick={() => { setMonth(''); setPage(1); }}
+                >
+                  전체
+                </button>
+                {Array.from({ length: 12 }, (_, index) => index + 1).map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    className={String(month) === String(item) ? 'archive-filter-btn active' : 'archive-filter-btn'}
+                    aria-pressed={String(month) === String(item)}
+                    onClick={() => { setMonth(String(item)); setPage(1); }}
+                  >
+                    {item}월
+                  </button>
+                ))}
+              </div>
+            </div>
             {(year || month) && (
-              <button type="button" onClick={() => { setYear(''); setMonth(''); setPage(1); }}>
+              <button
+                type="button"
+                className="archive-reset-btn"
+                onClick={() => { setYear(''); setMonth(''); setPage(1); }}
+              >
                 날짜 초기화
               </button>
             )}
