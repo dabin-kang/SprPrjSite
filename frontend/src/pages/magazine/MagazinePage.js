@@ -4,7 +4,7 @@ import { magazineApi } from '../../api';
 import './MagazinePage.css';
 
 const PAGE_SIZE = 9;
-const CATEGORIES = ['전체', '트렌드', '기술', '비즈니스', '디자인'];
+const CATEGORIES = ['전체', '비즈니스', '일상', '아이디어'];
 const GRADIENTS = [
   'linear-gradient(135deg, #667eea, #764ba2)',
   'linear-gradient(135deg, #f093fb, #f5576c)',
