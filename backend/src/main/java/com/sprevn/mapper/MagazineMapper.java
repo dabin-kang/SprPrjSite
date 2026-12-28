@@ -24,24 +24,47 @@ public interface MagazineMapper {
     @Select("SELECT * FROM spr_magazine WHERE magazine_id = #{magazineId} AND created_by = #{createdBy}")
     Optional<Magazine> findByMagazineIdAndCreator(@Param("magazineId") Long magazineId, @Param("createdBy") Long createdBy);
 
-    @Select("SELECT COUNT(*) FROM spr_magazine WHERE status = 1")
-    int countPublished();
+    @Select("""
+        <script>
+        SELECT COUNT(*) FROM spr_magazine
+        WHERE status = 1
+        <if test="category != null and category != ''">AND category = #{category}</if>
+        <if test="year != null">AND YEAR(COALESCE(magazine_date, created_at)) = #{year}</if>
+        <if test="month != null">AND MONTH(COALESCE(magazine_date, created_at)) = #{month}</if>
+        </script>
+        """)
+    int countPublishedFiltered(
+            @Param("category") String category,
+            @Param("year") Integer year,
+            @Param("month") Integer month);
 
-    @Select("SELECT COUNT(*) FROM spr_magazine WHERE status = 1 AND category = #{category}")
-    int countPublishedByCategory(@Param("category") String category);
+    @Select("SELECT DISTINCT YEAR(COALESCE(magazine_date, created_at)) FROM spr_magazine WHERE status = 1 ORDER BY 1 DESC")
+    List<Integer> findPublishedYears();
 
     @Select("SELECT * FROM spr_magazine WHERE magazine_id = #{magazineId}")
     Optional<Magazine> findByMagazineId(Long magazineId);
 
-    @Select("SELECT * FROM spr_magazine WHERE status = 1 ORDER BY created_at DESC LIMIT #{size} OFFSET #{offset}")
-    List<Magazine> findPublished(@Param("offset") int offset, @Param("size") int size);
-
-    @Select("SELECT * FROM spr_magazine WHERE status = 1 AND category = #{category} ORDER BY created_at DESC LIMIT #{size} OFFSET #{offset}")
-    List<Magazine> findByCategory(@Param("category") String category, @Param("offset") int offset, @Param("size") int size);
+    @Select("""
+        <script>
+        SELECT * FROM spr_magazine
+        WHERE status = 1
+        <if test="category != null and category != ''">AND category = #{category}</if>
+        <if test="year != null">AND YEAR(COALESCE(magazine_date, created_at)) = #{year}</if>
+        <if test="month != null">AND MONTH(COALESCE(magazine_date, created_at)) = #{month}</if>
+        ORDER BY COALESCE(magazine_date, DATE(created_at)) DESC, magazine_id DESC
+        LIMIT #{size} OFFSET #{offset}
+        </script>
+        """)
+    List<Magazine> findPublishedFiltered(
+            @Param("category") String category,
+            @Param("year") Integer year,
+            @Param("month") Integer month,
+            @Param("offset") int offset,
+            @Param("size") int size);
 
     @Insert("""
-        INSERT INTO spr_magazine (title, content, category, thumbnail, view_count, status, created_by, created_at)
-        VALUES (#{title}, #{content}, #{category}, #{thumbnail}, 0, #{status}, #{createdBy}, NOW())
+        INSERT INTO spr_magazine (title, content, category, thumbnail, magazine_date, view_count, status, created_by, created_at)
+        VALUES (#{title}, #{content}, #{category}, #{thumbnail}, #{magazineDate}, 0, #{status}, #{createdBy}, NOW())
     """)
     @Options(useGeneratedKeys = true, keyProperty = "magazineId")
     int insert(Magazine magazine);
@@ -49,7 +72,7 @@ public interface MagazineMapper {
     @Update("""
         UPDATE spr_magazine
         SET title = #{title}, content = #{content}, category = #{category},
-            thumbnail = #{thumbnail}, status = #{status}
+            thumbnail = #{thumbnail}, magazine_date = #{magazineDate}, status = #{status}
         WHERE magazine_id = #{magazineId}
     """)
     int update(Magazine magazine);
