@@ -5,6 +5,7 @@ import com.sprevn.mapper.MagazineMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -24,8 +25,23 @@ public class MagazineService {
         return magazineMapper.findAll(getOffset(page, size), size);
     }
 
-    public List<Magazine> getPublishedMagazines(int page, int size) {
-        return magazineMapper.findPublished(getOffset(page, size), size);
+    public List<Magazine> getPublishedMagazines(int page, int size, String category, Integer year, Integer month) {
+        validateDateFilter(year, month);
+        return magazineMapper.findPublishedFiltered(
+                category, year, month, getOffset(page, size), size);
+    }
+
+    public List<Integer> getPublishedYears() {
+        return magazineMapper.findPublishedYears();
+    }
+
+    public void validateDateFilter(Integer year, Integer month) {
+        if (year != null && (year < 1900 || year > 2200)) {
+            throw new IllegalArgumentException("올바른 연도를 선택해 주세요.");
+        }
+        if (month != null && (month < 1 || month > 12)) {
+            throw new IllegalArgumentException("월은 1~12 사이로 선택해 주세요.");
+        }
     }
 
     public int getTotalCount() {
@@ -45,12 +61,9 @@ public class MagazineService {
                 .orElseThrow(() -> new IllegalArgumentException("본인이 작성한 매거진을 찾을 수 없습니다."));
     }
 
-    public int getPublishedCount() {
-        return magazineMapper.countPublished();
-    }
-
-    public int getPublishedCountByCategory(String category) {
-        return magazineMapper.countPublishedByCategory(category);
+    public int getPublishedCount(String category, Integer year, Integer month) {
+        validateDateFilter(year, month);
+        return magazineMapper.countPublishedFiltered(category, year, month);
     }
 
     public Magazine getMagazine(Long magazineId) {
@@ -74,6 +87,9 @@ public class MagazineService {
 
     public Long createMagazine(Magazine magazine, Long creatorId) {
         validate(magazine);
+        if (magazine.getMagazineDate() == null) {
+            magazine.setMagazineDate(LocalDate.now());
+        }
         magazine.setCreatedBy(creatorId);
         int inserted = magazineMapper.insert(magazine);
         if (inserted != 1 || magazine.getMagazineId() == null) {
@@ -111,6 +127,9 @@ public class MagazineService {
     private void validate(Magazine magazine) {
         if (magazine.getTitle() == null || magazine.getTitle().isBlank()) {
             throw new IllegalArgumentException("매거진 제목을 입력해 주세요.");
+        }
+        if (magazine.getMagazineDate() == null) {
+            magazine.setMagazineDate(LocalDate.now());
         }
         if (magazine.getTitle().length() > 200) {
             throw new IllegalArgumentException("매거진 제목은 200자 이내로 입력해 주세요.");
