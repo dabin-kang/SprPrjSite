@@ -1,117 +1,76 @@
 .rich-content-editor {
+  min-width: 0;
+  border: 1px solid #dedbcb;
+  border-radius: 10px;
+  background: #fff;
   overflow: hidden;
-  border: 1px solid #dce2ec;
-  border-radius: 9px;
-  background: #fff;
 }
-
+.rich-editor-topbar, .rich-editor-footer {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 8px; padding: 10px 14px; background: #f4f0df; color: #655f49;
+}
+.rich-editor-topbar strong { color: #454438; font-size: .9rem; }
+.rich-editor-view-tools { display: flex; gap: 4px; flex-wrap: wrap; }
 .rich-editor-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 10px;
-  border-bottom: 1px solid #e8ecf3;
-  background: #f7f8fb;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px;
+  padding: 9px 10px; border-bottom: 1px solid #dedbcb; background: #fcfbf5;
 }
-
-.rich-editor-toolbar button,
-.rich-editor-toolbar select {
-  min-height: 34px;
-  border: 1px solid #dce2ec;
-  border-radius: 6px;
-  background: #fff;
-  color: #354158;
+.rich-editor-tools {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  padding: 3px 7px 3px 0; border-right: 1px solid #e3dfcf;
 }
-
-.rich-editor-toolbar button {
-  width: 36px;
-  font-size: 1rem;
-  font-weight: 800;
-  cursor: pointer;
+.rich-editor-tools:last-child { border: none; }
+.rich-editor-toolbar button, .rich-editor-toolbar select,
+.rich-editor-topbar button, .rich-editor-panel button, .rich-editor-panel input, .rich-editor-panel select {
+  font: inherit; font-size: .78rem; min-height: 34px; max-width: 100%;
+  padding: 5px 8px; border: 1px solid #dedbcb; border-radius: 5px;
+  background: #fff; color: #454438; box-sizing: border-box;
 }
-
-.rich-editor-toolbar button:hover:not(:disabled) {
-  border-color: #df8a50;
-  color: #c96e36;
+.rich-editor-toolbar button, .rich-editor-topbar button, .rich-editor-panel button { cursor: pointer; font-weight: 600; }
+.rich-editor-toolbar button:hover:not(:disabled), .rich-editor-topbar button:hover:not(:disabled),
+.rich-editor-topbar button[aria-pressed="true"] { background: #eee5c5; border-color: #b7a66d; color: #554a28; }
+.rich-editor-toolbar button:disabled, .rich-editor-toolbar select:disabled, .rich-editor-topbar button:disabled { opacity: .48; cursor: not-allowed; }
+.rich-editor-toolbar button:focus-visible, .rich-editor-topbar button:focus-visible, .rich-editor-panel :focus-visible {
+  outline: 2px solid #b7a66d; outline-offset: 1px;
 }
-
-.rich-editor-toolbar button:disabled,
-.rich-editor-toolbar select:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
+.rich-editor-color { display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; color: #655f49; white-space: nowrap; }
+.rich-editor-color input { width: 27px; height: 30px; padding: 2px; border: 1px solid #dedbcb; border-radius: 4px; background: white; cursor: pointer; }
+.rich-editor-panel {
+  display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; padding: 12px;
+  background: #fffdf5; border-bottom: 1px solid #dedbcb;
 }
-
-.rich-editor-toolbar label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #67738a;
-  font-size: 0.78rem;
-  font-weight: 600;
+.rich-editor-panel label { display: flex; flex-direction: column; flex: 1 1 130px; gap: 3px; min-width: 0; font-size: .75rem; color: #655f49; }
+.rich-editor-panel label.rich-editor-check { flex-direction: row; align-items: center; padding: 0 4px; }
+.rich-editor-panel input[type="checkbox"] { min-height: auto; }
+.rich-editor-panel button.rich-editor-apply { background: #e9dfb5; border-color: #c4b475; }
+.rich-editor-canvas { min-width: 0; background: #fff; }
+.rich-editor-surface, .rich-editor-preview {
+  min-height: 360px; max-width: 100%; padding: clamp(16px, 3vw, 30px); outline: none;
+  box-sizing: border-box; overflow-wrap: anywhere;
 }
-
-.rich-editor-toolbar select {
-  padding: 0 8px;
-  font-size: 0.8rem;
-}
-
-.rich-editor-help {
-  margin-left: auto;
-  color: #8994a7;
-  font-size: 0.74rem;
-}
-
-.rich-editor-surface {
-  min-height: 240px;
-  padding: 16px;
-  outline: none;
-  color: #414b5e;
-  font-size: 1rem;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
-}
-
-.rich-editor-surface:focus {
-  box-shadow: inset 0 0 0 2px rgba(223, 138, 80, 0.16);
-}
-
-.rich-editor-surface p,
-.rich-editor-surface div {
-  margin: 0 0 0.75em;
-}
-
-.rich-editor-message {
-  margin: 0;
-  padding: 7px 12px;
-  border-top: 1px solid #f0dfd1;
-  background: #fff8f2;
-  color: #a55829;
-  font-size: 0.78rem;
-}
-
-.rich-editor-image {
-  min-width: 62px;
-  padding: 0 10px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.rich-editor-file-input {
-  display: none;
-}
-
-.rich-editor-surface img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 14px auto;
-}
-
+.rich-editor-surface:focus { box-shadow: inset 0 0 0 2px rgba(183, 166, 109, .22); }
+.rich-editor-surface:empty::before { content: attr(data-placeholder); color: #9f9e90; pointer-events: none; }
+.rich-editor-surface img { cursor: pointer; }
+.rich-editor-surface img:hover { outline: 2px solid #c6b978; outline-offset: 2px; }
+.rich-editor-surface iframe { pointer-events: none; }
+.rich-editor-preview { width: min(100%, 800px); margin: 0 auto; }
+.rich-editor-preview.is-mobile { width: min(100%, 375px); border: 1px solid #e2decc; border-radius: 12px; margin: 16px auto; }
+.rich-editor-message { margin: 0; padding: 8px 12px; background: #fff5df; color: #84621b; font-size: .8rem; border-top: 1px solid #e8dcb4; }
+.rich-editor-footer { font-size: .74rem; border-top: 1px solid #e8e2cb; }
+.rich-editor-file-input { display: none; }
+.rich-editor-fullscreen { position: fixed; z-index: 10000; inset: 0; border: 0; border-radius: 0; display: flex; flex-direction: column; }
+.rich-editor-fullscreen .rich-editor-canvas { flex: 1; overflow-y: auto; }
+.rich-editor-fullscreen .rich-editor-surface { min-height: 100%; max-width: 900px; margin: 0 auto; }
+.rich-editor-fullscreen .rich-editor-toolbar, .rich-editor-fullscreen .rich-editor-panel { max-height: 40vh; overflow-y: auto; flex-shrink: 0; }
 @media (max-width: 600px) {
-  .rich-editor-help {
-    flex-basis: 100%;
-    margin-left: 0;
-  }
+  .rich-editor-toolbar { gap: 3px; padding: 6px; }
+  .rich-editor-tools { border-right: 0; border-bottom: 1px solid #eae6d7; width: 100%; padding: 3px 0 6px; }
+  .rich-editor-footer { display: block; }
+  .rich-editor-footer span { display: block; }
+  .rich-editor-surface { min-height: 300px; }
+}
+
+.magazine-draft-status {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; color: #716849; font-size: .82rem; margin: 8px 0;
 }

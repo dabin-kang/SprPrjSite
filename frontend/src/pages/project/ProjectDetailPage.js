@@ -14,6 +14,7 @@ import BulmosanGoods from './data/BulmosanGoods.js';
 import { useSignedUrls } from '../../hooks/useSignedUrl.js';
 import { projectApi } from '../../api';
 import { sanitizeRichContent } from '../../utils/sanitizeRichContent';
+import '../../utils/richArticle.css';
 
 
 const projects = [
@@ -692,7 +693,7 @@ function ProjectDetailPage() {
                 {(section.text || section.content) && (
                   isCmsProject ? (
                     <div
-                      className="project-rich-content"
+                      className="project-rich-content rich-article-content"
                       dangerouslySetInnerHTML={{
                         __html: sanitizeRichContent(section.content || ''),
                       }}

@@ -4,6 +4,7 @@ import { magazineApi } from '../../api';
 import { useAuth } from '../../hooks/useAuth';
 import { sanitizeRichContent } from '../../utils/sanitizeRichContent';
 import './MagazineDetailPage.css';
+import '../../utils/richArticle.css';
 
 function getErrorMessage(error, fallback) {
   if (typeof error === 'string') return error;
@@ -108,6 +109,7 @@ function MagazineDetailPage() {
               <div className="magazine-article-body">
                 {magazine.content ? (
                   <div
+                    className="rich-article-content"
                     dangerouslySetInnerHTML={{
                       __html: sanitizeRichContent(magazine.content),
                     }}

@@ -114,7 +114,7 @@
   color: #956500;
 }
 
-.magazine-article-content h1 {
+.magazine-article-content > h1 {
   margin: 0;
   color: #202a40;
   font-size: clamp(1.8rem, 4vw, 2.8rem);
@@ -138,34 +138,6 @@
   line-height: 1.95;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-}
-
-.magazine-article-body p,
-.magazine-article-body div {
-  margin: 0 0 0.9em;
-}
-
-.magazine-article-body img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 18px auto;
-  border-radius: 8px;
-}
-
-.magazine-article-body h2,
-.magazine-article-body h3,
-.magazine-article-body h4 {
-  margin: 1.4em 0 0.6em;
-  color: #273248;
-  line-height: 1.45;
-}
-
-.magazine-article-body blockquote {
-  margin: 1em 0;
-  padding: 8px 16px;
-  border-left: 3px solid #df8a50;
-  color: #69758a;
 }
 
 @media (max-width: 600px) {
