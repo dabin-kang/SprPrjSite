@@ -17,9 +17,14 @@ public class CustomUserDetails implements UserDetails {
 
     public CustomUserDetails(User user) {
         this.user = user;
-        this.role = "admin".equalsIgnoreCase(user.getId())
-        ? "ROLE_ADMIN"
-        : "ROLE_USER";
+        if ("admin".equalsIgnoreCase(user.getId())) {
+            this.role = "ROLE_ADMIN";
+        } else if ("EDITOR".equalsIgnoreCase(user.getRole())) {
+            this.role = "ROLE_EDITOR";
+        } else {
+            // Existing accounts with a null role remain regular members.
+            this.role = "ROLE_MEMBER";
+        }
     }
 
     @Override
@@ -28,14 +33,10 @@ public class CustomUserDetails implements UserDetails {
     }
 
     @Override
-    public String getPassword() {
-        return user.getPassword();
-    }
+    public String getPassword() { return user.getPassword(); }
 
     @Override
-    public String getUsername() {
-        return user.getId();
-    }
+    public String getUsername() { return user.getId(); }
 
     @Override
     public boolean isAccountNonExpired() { return true; }
