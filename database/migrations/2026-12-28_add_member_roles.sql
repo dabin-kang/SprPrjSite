@@ -1,16 +1,14 @@
--- Execute this migration once on the existing Railway MySQL database.
--- Existing members become MEMBER through the column default.
--- The legacy admin login is explicitly marked ADMIN and remains protected.
+-- Run against the existing Railway MySQL database before deploying the role-aware backend.
+-- Existing rows receive MEMBER as the column default. Existing editor assignments are preserved.
 ALTER TABLE spr_sign
-    ADD COLUMN role VARCHAR(20) NOT NULL DEFAULT 'MEMBER'
+    ADD COLUMN IF NOT EXISTS role VARCHAR(20) NOT NULL DEFAULT 'MEMBER'
     COMMENT 'Account role: ADMIN, EDITOR, MEMBER'
     AFTER status;
 
 UPDATE spr_sign
-SET role = CASE
-    WHEN LOWER(id) = 'admin' THEN 'ADMIN'
-    ELSE 'MEMBER'
-END;
+SET role = 'MEMBER'
+WHERE role IS NULL OR role = '';
 
--- Existing magazine rows keep their current created_by values.
--- No member or magazine records are deleted or rewritten.
+UPDATE spr_sign
+SET role = 'ADMIN'
+WHERE LOWER(id) = 'admin';
