@@ -203,6 +203,13 @@ export const homeBannerApi = {
 };
 
 // Home YouTube API
+// Home project selection (independent of the full project list).
+export const homeProjectsApi = {
+  getPublic: () => api.get('/home-projects'),
+  getAdmin: () => api.get('/admin/home-projects'),
+  save: settings => api.put('/admin/home-projects', settings),
+};
+
 export const homeYoutubeApi = {
   getPublic: () => api.get('/home-youtube'),
   getAdmin: () => api.get('/admin/home-youtube'),

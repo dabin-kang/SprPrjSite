@@ -140,6 +140,15 @@ CREATE TABLE IF NOT EXISTS spr_home_youtube (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ====================================
+-- 메인 프로젝트 설정
+-- ====================================
+CREATE TABLE IF NOT EXISTS spr_home_projects (
+    settings_id TINYINT NOT NULL PRIMARY KEY,
+    settings_json JSON NOT NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ====================================
 -- 프로젝트 첨부파일
 -- ====================================
 -- Additive migration. The upload endpoint also creates the table on first use.

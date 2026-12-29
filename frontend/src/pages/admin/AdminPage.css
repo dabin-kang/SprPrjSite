@@ -966,3 +966,18 @@
 .admin-page .stat-card-value { font: 700 clamp(1.75rem,3vw,2.6rem)/1 var(--font-display); color: var(--primary); font-variant-numeric: tabular-nums; }
 .admin-page .stat-card-label { color: var(--text-gray); font-size: .85rem; font-weight: 650; }
 @media (max-width: 520px) { .admin-page .stat-card { padding: 14px; min-height: 105px; } }
+
+/* Main-page settings are one disclosure group, independent of full project management. */
+.admin-nav-group { min-width:0; }
+.admin-nav-parent { font-weight:750; }
+.admin-nav-parent.is-current { color:var(--ochre); border-color:#ffffff34; }
+.admin-nav-parent .admin-nav-chevron { display:block; text-align:center; font-weight:700; }
+.admin-nav-submenu { display:grid; gap:3px; margin:3px 0 5px 13px; padding-left:8px; border-left:1px solid #ffffff38; }
+.admin-nav-submenu[hidden] { display:none; }
+.admin-nav-child { min-height:40px; padding:7px 9px; font-size:.85rem; }
+@media(max-width:768px) {
+ .admin-nav-group,.admin-nav-dashboard { grid-column:1/-1; }
+ .admin-nav-parent { display:grid; grid-template-columns:minmax(0,1fr) 18px; text-align:left; padding:9px 12px; }
+ .admin-nav-submenu { grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin:5px 0 7px; padding:6px; border:1px solid #ffffff25; }
+ .admin-nav-submenu .admin-nav-child { min-height:44px; font-size:.79rem; padding:6px 4px; overflow-wrap:anywhere; }
+}

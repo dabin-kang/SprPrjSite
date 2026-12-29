@@ -5,78 +5,29 @@ import './MainPage.css';
 
 import { useSignedUrls } from '../../hooks/useSignedUrl';
 
-import { projectApi, homeBannerApi, homeYoutubeApi } from '../../api';
+import { homeProjectsApi, homeBannerApi, homeYoutubeApi } from '../../api';
 import { DEFAULT_BANNER } from './homeBanner';
 import HomeHero from './HomeHero';
 import HomeYoutubeSection from './HomeYoutubeSection';
-import ChangwonBiennale from '../project/data/ChangwonBiennale';
-import BulmosanGoods from '../project/data/BulmosanGoods';
-
-
-// ======================================================
-// 프로젝트 데이터
-// ======================================================
-
-// 기존에 직접 작성한 프로젝트는 계속 유지
-const staticProjects = [
-  ChangwonBiennale,
-  BulmosanGoods,
-];
-
-
-// ======================================================
-// MainPage
-// ======================================================
+import { resolveHomeProjectView } from '../../utils/homeProjects';
 
 function MainPage() {
-    // MySQL에서 가져온 프로젝트
-  const [dbProjects, setDbProjects] = useState([]);
+  const [displayedProjects, setDisplayedProjects] = useState([]);
+  const [projectsLoading, setProjectsLoading] = useState(true);
+  const [projectsError, setProjectsError] = useState(false);
 
-  // 공개 프로젝트 목록 불러오기
   useEffect(() => {
-    const loadProjects = async () => {
-      try {
-        const response = await projectApi.getProjects(1, 3);
-
-        const rows = response?.data?.projects || [];
-
-        const convertedProjects = rows.map((item) => ({
-          id: String(item.projectId),
-          slug: item.slug,
-          number: String(item.projectNo || ''),
-          title: item.title,
-          description: item.description || '',
-          image: null,
-          storage: {
-            bucket: 'spr_sg',
-            paths: item.imageUrl ? [item.imageUrl] : [],
-          },
-        }));
-
-        setDbProjects(convertedProjects);
-      } catch (error) {
-        console.error('메인 프로젝트 조회 실패:', error);
-        setDbProjects([]);
-      }
-    };
-
-    loadProjects();
+    let active = true;
+    homeProjectsApi.getPublic().then(response => {
+      if (active) setDisplayedProjects(resolveHomeProjectView(response?.data));
+    }).catch(() => {
+      // Do not restore old cards when a saved selection cannot be loaded.
+      if (active) setProjectsError(true);
+    }).finally(() => {
+      if (active) setProjectsLoading(false);
+    });
+    return () => { active = false; };
   }, []);
-
-  // 기존 프로젝트와 DB 프로젝트 결합
-  const projects = [
-    ...staticProjects.filter(
-      (staticProject) =>
-        !dbProjects.some(
-          (dbProject) =>
-            dbProject.slug === staticProject.id
-        )
-    ),
-    ...dbProjects,
-  ];
-
-  // 메인 페이지에는 최신 프로젝트 최대 3개만 노출
-  const displayedProjects = projects.slice(0, 3);
 
   const [banner, setBanner] = useState(DEFAULT_BANNER);
   useEffect(() => {
@@ -130,7 +81,7 @@ function MainPage() {
     <div className="main-page">
       <HomeHero banner={banner} />
 
-      <section className="section projects-section">
+      {(projectsLoading || projectsError || displayedProjects.length > 0) && <section className="section projects-section">
         <div className="container">
           <div className="section-header">
             <div>
@@ -139,13 +90,15 @@ function MainPage() {
             </div>
             <Link to="/projects" className="section-more">전체 프로젝트 <span aria-hidden="true">↗</span></Link>
           </div>
+          {projectsLoading && <p role="status">프로젝트를 불러오는 중입니다.</p>}
+          {projectsError && <p role="status">메인 프로젝트를 불러오지 못했습니다. 전체 프로젝트에서 확인해 주세요.</p>}
           <div className="preview-cards">
             {displayedProjects.map(project => {
               const storagePath = project.storage?.paths?.[0];
               const projectImage = (storagePath ? projectImageMap[storagePath] : null) || project.image;
               return (
                 <article key={project.id} className="preview-card card">
-                  <Link to={`/projects/${project.id}`} className="preview-img" aria-label={project.title}>
+                  <Link to={project.link || `/projects/${project.id}`} className="preview-img" aria-label={project.title}>
                     {projectImage ? <img src={projectImage} alt="" loading="lazy" />
                       : <div className="preview-img-loading">이미지를 준비 중입니다.</div>}
                   </Link>
@@ -153,14 +106,14 @@ function MainPage() {
                     {project.number && <span className="project-index">PROJECT {project.number}</span>}
                     <h3 className="card-title">{project.title}</h3>
                     <p className="card-text">{project.description}</p>
-                    <Link to={`/projects/${project.id}`} className="project-detail-button">자세히 보기 <span aria-hidden="true">↗</span></Link>
+                    <Link to={project.link || `/projects/${project.id}`} className="project-detail-button">자세히 보기 <span aria-hidden="true">↗</span></Link>
                   </div>
                 </article>
               );
             })}
           </div>
         </div>
-      </section>
+      </section>}
 
       <HomeYoutubeSection settings={youtube} />
     </div>

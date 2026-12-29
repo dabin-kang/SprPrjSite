@@ -1,0 +1,43 @@
+.home-project-admin { display:grid; gap:18px; min-width:0; }
+.home-project-admin .admin-panel-header { margin-bottom:0; }
+.home-project-admin-panel { background:var(--bg-white); border:1px solid var(--border); padding:clamp(15px,2.5vw,25px); min-width:0; border-radius:3px; }
+.home-project-admin-panel h3 { margin:0 0 16px; font:700 1.25rem/1.4 var(--font-display); }
+.home-project-admin-mode { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.home-project-admin-mode label { display:flex; align-items:flex-start; gap:10px; padding:15px; border:1px solid var(--border); cursor:pointer; }
+.home-project-admin-mode label.is-chosen { border-color:var(--primary); background:#f0e8d0; }
+.home-project-admin-mode input { flex-shrink:0; margin-top:3px; width:18px; height:18px; accent-color:var(--primary); }
+.home-project-admin-mode p { color:var(--text-gray); font-size:.83rem; line-height:1.5; margin:6px 0 0; }
+.home-project-admin-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.home-project-admin-heading h3 { margin:0; }
+.home-project-admin-heading span { font-size:.86rem; color:var(--text-gray); }
+.home-project-admin-selected { display:grid; gap:9px; }
+.home-project-admin-card { display:grid; grid-template-columns:30px 100px minmax(0,1fr) auto; align-items:center; gap:14px; padding:10px 12px; background:var(--paper); border:1px solid var(--border); }
+.home-project-admin-number { font:700 1.1rem/1 var(--font-mono); color:var(--text-gray); }
+.home-project-admin-thumb { width:100%; aspect-ratio:16/10; display:grid; place-items:center; background:#e5ddca; color:var(--text-gray); overflow:hidden; font-size:11px; }
+.home-project-admin-thumb img { width:100%; height:100%; object-fit:cover; }
+.home-project-admin-info { display:grid; gap:4px; min-width:0; overflow-wrap:anywhere; }
+.home-project-admin-info strong { font-size:.97rem; }
+.home-project-admin-info small { font-size:.79rem; color:var(--text-gray); }
+.home-project-admin-order { display:flex; flex-wrap:wrap; gap:5px; }
+.home-project-admin-order button { min-width:36px; min-height:36px; color:var(--ink); background:var(--bg-white); border:1px solid var(--border); padding:6px 9px; font:inherit; font-weight:700; cursor:pointer; }
+.home-project-admin-order button:disabled { opacity:.4; cursor:not-allowed; }
+.home-project-admin-order button:hover:not(:disabled) { border-color:var(--accent); }
+.home-project-admin-order button:last-child { color:var(--accent); }
+.home-project-admin-add { display:flex; align-items:flex-end; gap:10px; margin-top:18px; }
+.home-project-admin-add label { display:grid; min-width:0; flex:1; gap:6px; font-size:.88rem; font-weight:700; }
+.home-project-admin-add select { width:100%; min-width:0; padding:10px; min-height:42px; font:inherit; border:1px solid var(--border); color:var(--ink); background:var(--bg-white); }
+.home-project-admin-empty { border:1px dashed var(--border); padding:24px; text-align:center; color:var(--text-gray); }
+.home-project-admin-help { font-size:.83rem; color:var(--text-gray); margin:12px 0 0; }
+.home-project-admin-error { color:#9b3329; padding:12px; border:1px solid #d9ada6; background:#fbebe7; }
+.home-project-admin-notice { color:#3c5d33; background:#edf1e0; padding:12px; }
+.home-project-admin-footer { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:8px; }
+@media(max-width:700px) {
+ .home-project-admin-mode { grid-template-columns:1fr; }
+ .home-project-admin-card { grid-template-columns:26px 76px minmax(0,1fr); gap:8px; padding:9px; }
+ .home-project-admin-order { grid-column:2/-1; justify-content:flex-end; }
+}
+@media(max-width:400px) {
+ .home-project-admin-add { flex-wrap:wrap; }
+ .home-project-admin-add label { flex-basis:100%; }
+ .home-project-admin-add .btn { width:100%; }
+}
