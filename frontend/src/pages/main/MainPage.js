@@ -1,11 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import './MainPage.css';
 
 import { useSignedUrls } from '../../hooks/useSignedUrl';
 
-import { projectApi } from '../../api';
+import { projectApi, homeBannerApi } from '../../api';
+import { DEFAULT_BANNER } from './homeBanner';
+import HomeHero from './HomeHero';
 import ChangwonBiennale from '../project/data/ChangwonBiennale';
 import BulmosanGoods from '../project/data/BulmosanGoods';
 
@@ -75,20 +77,15 @@ function MainPage() {
   // 메인 페이지에는 최신 프로젝트 최대 3개만 노출
   const displayedProjects = projects.slice(0, 3);
 
-  // ====================================================
-  // 메인 슬라이드 이미지
-  // Supabase Storage
-  // 버킷: spr_sg
-  // ====================================================
-
-  const imagePaths = [
-    'KakaoTalk_2026_bs.jpg',
-    'spr_home/captured-image-1749302385996.jpg',
-    '20260927_215436(0).jpg',
-  ];
-
-  const mainImages = useSignedUrls(imagePaths);
-
+  const [banner, setBanner] = useState(DEFAULT_BANNER);
+  useEffect(() => {
+    let active = true;
+    homeBannerApi.getPublic().then(response => {
+      const data = response?.data;
+      if (active && typeof data?.title === 'string' && Array.isArray(data.slides)) setBanner(data);
+    }).catch(() => { /* Preserve the existing home page during an API outage. */ });
+    return () => { active = false; };
+  }, []);
 
   // ====================================================
   // 프로젝트 카드 이미지
@@ -117,284 +114,6 @@ function MainPage() {
   }, {});
 
 
-  // ====================================================
-  // 슬라이드 상태
-  // ====================================================
-
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [autoPlay, setAutoPlay] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [isDragging, setIsDragging] = useState(false);
-
-
-  // ====================================================
-  // 드래그 / 터치
-  // ====================================================
-
-  const sliderRef = useRef(null);
-  const startXRef = useRef(0);
-  const currentXRef = useRef(0);
-
-
-  // ====================================================
-  // 실제 사용할 수 있는 메인 이미지
-  // ====================================================
-
-  const slides = mainImages.filter(
-    (image) => image && image.signedUrl
-  );
-
-
-  // ====================================================
-  // 다음 슬라이드
-  // ====================================================
-
-  const nextSlide = () => {
-
-    if (slides.length === 0) {
-      return;
-    }
-
-    setCurrentIndex((prev) => {
-
-      if (prev >= slides.length - 1) {
-        return 0;
-      }
-
-      return prev + 1;
-    });
-  };
-
-
-  // ====================================================
-  // 이전 슬라이드
-  // ====================================================
-
-  const prevSlide = () => {
-
-    if (slides.length === 0) {
-      return;
-    }
-
-    setCurrentIndex((prev) => {
-
-      if (prev <= 0) {
-        return slides.length - 1;
-      }
-
-      return prev - 1;
-    });
-  };
-
-
-  // ====================================================
-  // 자동 슬라이드
-  // 4초마다 다음 이미지
-  // ====================================================
-
-  useEffect(() => {
-
-    if (
-      slides.length <= 1 ||
-      !autoPlay ||
-      isPaused ||
-      isDragging
-    ) {
-      return;
-    }
-
-    const timer = setInterval(() => {
-
-      setCurrentIndex((prev) => {
-
-        if (prev >= slides.length - 1) {
-          return 0;
-        }
-
-        return prev + 1;
-      });
-
-    }, 4000);
-
-    return () => {
-      clearInterval(timer);
-    };
-
-  }, [slides.length, autoPlay, isPaused, isDragging]);
-
-
-  // ====================================================
-  // 이미지 개수가 변경되었을 때
-  // 잘못된 index 방지
-  // ====================================================
-
-  useEffect(() => {
-
-    if (slides.length === 0) {
-      setCurrentIndex(0);
-      return;
-    }
-
-    if (currentIndex >= slides.length) {
-      setCurrentIndex(0);
-    }
-
-  }, [slides.length, currentIndex]);
-
-
-  // ====================================================
-  // 마우스 드래그 시작
-  // ====================================================
-
-  const handleMouseDown = (e) => {
-
-    if (slides.length <= 1) {
-      return;
-    }
-
-    setIsDragging(true);
-
-    startXRef.current = e.clientX;
-    currentXRef.current = e.clientX;
-
-    if (sliderRef.current) {
-      sliderRef.current.classList.add('dragging');
-    }
-  };
-
-
-  // ====================================================
-  // 마우스 이동
-  // ====================================================
-
-  const handleMouseMove = (e) => {
-
-    if (!isDragging) {
-      return;
-    }
-
-    currentXRef.current = e.clientX;
-  };
-
-
-  // ====================================================
-  // 마우스 드래그 종료
-  // ====================================================
-
-  const handleMouseUp = () => {
-
-    if (!isDragging) {
-      return;
-    }
-
-    const diff =
-      currentXRef.current -
-      startXRef.current;
-
-    if (Math.abs(diff) > 50) {
-
-      if (diff < 0) {
-        nextSlide();
-      } else {
-        prevSlide();
-      }
-    }
-
-    setIsDragging(false);
-
-    if (sliderRef.current) {
-      sliderRef.current.classList.remove('dragging');
-    }
-  };
-
-
-  // ====================================================
-  // 마우스가 영역을 벗어났을 때
-  // ====================================================
-
-  const handleMouseLeave = () => {
-
-    if (isDragging) {
-      handleMouseUp();
-    }
-  };
-
-
-  // ====================================================
-  // 터치 시작
-  // ====================================================
-
-  const handleTouchStart = (e) => {
-
-    if (slides.length <= 1) {
-      return;
-    }
-
-    setIsDragging(true);
-
-    startXRef.current =
-      e.touches[0].clientX;
-
-    currentXRef.current =
-      e.touches[0].clientX;
-  };
-
-
-  // ====================================================
-  // 터치 이동
-  // ====================================================
-
-  const handleTouchMove = (e) => {
-
-    if (!isDragging) {
-      return;
-    }
-
-    currentXRef.current =
-      e.touches[0].clientX;
-  };
-
-
-  // ====================================================
-  // 터치 종료
-  // ====================================================
-
-  const handleTouchEnd = () => {
-
-    if (!isDragging) {
-      return;
-    }
-
-    const diff =
-      currentXRef.current -
-      startXRef.current;
-
-    if (Math.abs(diff) > 50) {
-
-      if (diff < 0) {
-        nextSlide();
-      } else {
-        prevSlide();
-      }
-    }
-
-    setIsDragging(false);
-  };
-
-
-  // ====================================================
-  // 특정 슬라이드 선택
-  // ====================================================
-
-  const goToSlide = (index) => {
-    setCurrentIndex(index);
-  };
-
-
-  // ====================================================
-  // 화면
-  // ====================================================
-
 const youtubeVideos = [
   {
     id: 'YUH_5Hgew44',
@@ -415,65 +134,7 @@ const youtubeVideos = [
 
   return (
     <div className="main-page">
-      <section className="hero-feature container" aria-label="말랑뮤즈 소개">
-        <div className="hero-copy">
-          <h1>말랑뮤즈<span aria-hidden="true">.</span></h1>
-          <p>창의적인 아이디어와 이야기를<br className="hero-linebreak" /> 새로운 경험으로 만들어갑니다.</p>
-          <div className="hero-actions">
-            <Link to="/projects" className="btn btn-primary">프로젝트 둘러보기 <span aria-hidden="true">↗</span></Link>
-            <Link to="/magazine" className="hero-magazine-link">매거진 읽기 <span aria-hidden="true">→</span></Link>
-          </div>
-        </div>
-        <div
-          className="hero-slider"
-          ref={sliderRef}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => { setIsPaused(false); handleMouseLeave(); }}
-          onFocus={() => setIsPaused(true)}
-          onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setIsPaused(false); }}
-          aria-label="메인 사진 슬라이드"
-        >
-          <div className="slider-window"
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-            onTouchCancel={handleTouchEnd}
-          >
-            {slides.length ? (
-              <div className="slider-track" style={{ transform: `translateX(-${currentIndex * 100}%)` }}>
-                {slides.map((image, index) => (
-                  <div className="slide" key={image.path || index} aria-hidden={index !== currentIndex}>
-                    <img src={image.signedUrl} alt={`말랑뮤즈 메인 이미지 ${index + 1}`} draggable="false" />
-                  </div>
-                ))}
-              </div>
-            ) : <div className="slide-empty">이미지를 불러오는 중입니다.</div>}
-          </div>
-          {slides.length > 1 && (
-            <div className="slider-bottom">
-              <div className="slider-counter" aria-live="off">
-                <strong>{String(currentIndex + 1).padStart(2, '0')}</strong>
-                <span>/ {String(slides.length).padStart(2, '0')}</span>
-              </div>
-              <div className="slider-dots">
-                {slides.map((_, index) => (
-                  <button type="button" key={index} className={`slider-dot ${index === currentIndex ? 'active' : ''}`}
-                    onClick={() => goToSlide(index)} aria-label={`${index + 1}번 이미지`} aria-current={index === currentIndex ? 'true' : undefined} />
-                ))}
-              </div>
-              <div className="slider-controls">
-                <button type="button" className="slider-button" onClick={() => setAutoPlay(value => !value)}
-                  aria-label={autoPlay ? '자동 슬라이드 일시정지' : '자동 슬라이드 재생'}>{autoPlay ? 'Ⅱ' : '▷'}</button>
-                <button type="button" className="slider-button slider-button-prev" onClick={prevSlide} aria-label="이전 이미지">←</button>
-                <button type="button" className="slider-button slider-button-next" onClick={nextSlide} aria-label="다음 이미지">→</button>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
+      <HomeHero banner={banner} />
 
       <section className="section projects-section">
         <div className="container">

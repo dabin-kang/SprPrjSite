@@ -143,6 +143,21 @@ export const magazineApi = {
   deleteMagazine: (id) => api.delete(`/magazines/${id}`),
 };
 
+// Home banner API
+export const homeBannerApi = {
+  getPublic: () => api.get('/home-banner'),
+  getAdmin: () => api.get('/admin/home-banner'),
+  save: (data) => api.put('/admin/home-banner', data),
+  upload: (file) => {
+    const data = new FormData();
+    data.append('file', file);
+    return api.post('/admin/home-banner/upload', data, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: 120000,
+    });
+  },
+};
+
 // Admin API
 export const adminApi = {
   getUsers: (page = 1, size = 10) => api.get(`/admin/users?page=${page}&size=${size}`),

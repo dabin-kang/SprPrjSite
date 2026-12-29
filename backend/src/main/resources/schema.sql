@@ -118,6 +118,18 @@ CREATE TABLE IF NOT EXISTS spr_magazine (
   COMMENT='매거진 테이블';
 
 -- ====================================
+-- 메인 배너 설정
+-- ====================================
+-- Safe additive migration; can be run more than once.
+-- Used on the first administrator save if the table is missing.
+-- If the application DB account cannot create tables, run manually in Railway MySQL.
+CREATE TABLE IF NOT EXISTS spr_home_banner (
+    banner_id TINYINT NOT NULL PRIMARY KEY,
+    banner_json JSON NOT NULL,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ====================================
 -- 초기 관리자 계정 삽입 (password: admin1234)
 -- ====================================
 INSERT INTO spr_sign (id, pname, email, gender, phone_number, birthday, address, password, status, role, created_at)

@@ -1,0 +1,47 @@
+.banner-admin { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.banner-admin .admin-panel-header { margin-bottom: 0; }
+.banner-save-actions, .banner-footer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.banner-preview-panel, .banner-settings-panel { min-width: 0; padding: clamp(14px, 2.4vw, 25px); background: var(--bg-white); border: 1px solid var(--border); border-radius: 3px; }
+.banner-panel-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; margin-bottom: 16px; }
+.banner-panel-heading h3 { font: 700 1.22rem/1.4 var(--font-display); color: var(--ink); }
+.banner-panel-heading h4, .banner-optional-copy h4 { color: var(--ink); font-size: .98rem; }
+.banner-panel-heading p, .banner-panel-heading > span { color: var(--text-gray); font-size: .82rem; }
+.banner-field { min-width: 0; display: flex; flex-direction: column; gap: 6px; margin-bottom: 15px; }
+.banner-field > label { font-size: .86rem; font-weight: 700; color: var(--ink); }
+.banner-field small { line-height: 1.6; color: var(--text-gray); font-size: .78rem; }
+.banner-field textarea { resize: vertical; }
+.banner-field:last-child { margin-bottom: 0; }
+.banner-media-workspace { display: grid; grid-template-columns: minmax(180px, .72fr) minmax(0, 1.28fr); align-items: start; gap: 18px; }
+.banner-media-list { display: grid; gap: 8px; min-width: 0; }
+.banner-media-item { display: flex; align-items: center; min-width: 0; background: var(--paper); border: 1px solid var(--border); border-radius: 3px; }
+.banner-media-item.selected { border-color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
+.banner-media-select { display: flex; flex: 1 1 0; align-items: center; gap: 9px; text-align: left; padding: 9px; min-width: 0; background: transparent; color: var(--ink); }
+.banner-media-select > div:last-child { min-width: 0; display: grid; gap: 4px; justify-items: start; }
+.banner-media-select strong { font-size: .88rem; }
+.banner-media-select small { font-size: .77rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-gray); }
+.banner-thumb { flex: 0 0 75px; width: 75px; aspect-ratio: 4/3; background: #e7dfcd; display: grid; place-items: center; overflow: hidden; }
+.banner-thumb img, .banner-thumb video { width: 100%; height: 100%; object-fit: cover; }
+.banner-thumb-empty { font-size: .76rem; color: var(--text-gray); }
+.banner-order-actions { flex: 0 0 auto; display: grid; gap: 3px; padding-right: 7px; }
+.banner-order-actions button { min-width: 32px; height: 32px; background: var(--bg-white); border: 1px solid var(--border); border-radius: 2px; color: var(--ink); font-weight: 700; }
+.banner-order-actions button:hover:not(:disabled) { border-color: var(--accent); }
+.banner-order-actions button:disabled { opacity: .35; }
+.banner-media-edit { background: var(--paper); border: 1px solid var(--border); padding: 16px; min-width: 0; border-radius: 3px; }
+.banner-two-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.banner-two-fields .banner-field { margin-bottom: 15px; }
+.banner-optional-copy { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 17px; }
+.banner-optional-copy h4 { margin-bottom: 12px; }
+.banner-visibility { display: flex; align-items: center; gap: 8px; padding-top: 15px; font-weight: 700; }
+.banner-visibility input { width: 18px; height: 18px; accent-color: var(--accent); }
+.banner-empty { background: var(--paper); border: 1px dashed var(--border); color: var(--text-gray); padding: 22px; text-align: center; }
+.banner-footer-actions { padding: 16px 0; border-top: 1px solid var(--border); }
+.banner-footer-actions span { flex: 1; color: var(--text-gray); font-size: .82rem; }
+@media (max-width: 980px) {
+  .banner-media-workspace { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .banner-admin { gap: 12px; }
+  .banner-two-fields { grid-template-columns: 1fr; gap: 0; }
+  .banner-footer-actions span { flex-basis: 100%; }
+  .banner-preview-panel .hero-feature-preview .hero-copy { padding: 16px; }
+}

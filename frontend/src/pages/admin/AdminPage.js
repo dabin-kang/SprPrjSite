@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import './AdminPage.css';
 import DashboardTab from './DashboardTab';
+import HomeBannerTab from './HomeBannerTab';
 import EventsTab from './EventsTab';
 import InquiriesTab from './InquiriesTab';
 import MagazinesTab from './MagazinesTab';
@@ -9,6 +10,7 @@ import UsersTab from './UsersTab';
 
 const TABS = [
   { key: 'dashboard', label: '대시보드', Component: DashboardTab },
+  { key: 'home-banner', label: '메인 배너 관리', Component: HomeBannerTab },
   { key: 'users', label: '회원 관리', Component: UsersTab },
   { key: 'events', label: '이벤트 관리', Component: EventsTab },
   { key: 'projects', label: '프로젝트 관리', Component: ProjectsTab },
