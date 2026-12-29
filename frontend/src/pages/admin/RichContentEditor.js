@@ -82,7 +82,7 @@ function ToolSelect({ label, options, disabled, onChange }) {
   );
 }
 
-function RichContentEditor({ initialContent, disabled = false, onUploadImage, onContentChange }, ref) {
+function RichContentEditor({ initialContent, disabled = false, onUploadImage, onContentChange, onAttachFile }, ref) {
   const editorRef = useRef(null);
   const fileRef = useRef(null);
   const rangeRef = useRef(null);
@@ -610,6 +610,7 @@ function RichContentEditor({ initialContent, disabled = false, onUploadImage, on
             ['링크 추가/수정 (Ctrl+K)', '🔗 링크', () => openPanel('link')],
             ['링크 제거', '링크 해제', () => command('unlink')],
             ['이미지 업로드', uploading ? '업로드 중…' : '＋ 이미지', () => fileRef.current?.click(), !onUploadImage],
+            ...(onAttachFile ? [['프로젝트 파일 첨부', '＋ 파일 첨부', onAttachFile]] : []),
             ['이미지 URL 추가', '이미지 URL', () => openPanel('imageUrl')],
             ['이미지 크기·정렬·캡션', '이미지 편집', () => openPanel('image')],
             ['YouTube 동영상 삽입', '▶ 동영상', () => openPanel('video')],

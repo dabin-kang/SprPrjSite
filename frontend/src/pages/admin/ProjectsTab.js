@@ -1,5 +1,7 @@
-import React, { useRef, useState } from 'react';
-import { projectApi } from '../../api';
+import React, { useEffect, useRef, useState } from 'react';
+import { projectApi, projectAttachmentApi } from '../../api';
+import ProjectAttachmentList from '../../components/ProjectAttachmentList';
+import { ATTACHMENT_ACCEPT, MAX_PROJECT_ATTACHMENTS, validateAttachment } from '../../utils/projectAttachments';
 import { getPublicStorageUrl } from '../../hooks/useSignedUrl';
 import { Field, FormError, getErrorMessage, ListState, Pagination, useAdminList } from './CmsShared';
 import RichContentEditor from './RichContentEditor';
@@ -24,10 +26,18 @@ const emptyProject = () => ({
   sortOrder: 0,
   status: '0',
   sections: [],
+  attachments: [],
 });
 
 function ProjectsTab() {
   const sectionEditorRefs = useRef(new Map());
+  const attachmentInput = useRef(null);
+  const pendingAttachments = useRef(new Set());
+  const mounted = useRef(false);
+  const savingRef = useRef(false);
+  const [attaching, setAttaching] = useState(false);
+  const [attachmentNotice, setAttachmentNotice] = useState('');
+  const [attachmentError, setAttachmentError] = useState('');
   const list = useAdminList(projectApi.getAdminProjects, 'projects');
   const [form, setForm] = useState(emptyProject);
   const [editingId, setEditingId] = useState(null);
@@ -37,7 +47,25 @@ function ProjectsTab() {
   const [uploading, setUploading] = useState(false);
   const [formError, setFormError] = useState('');
 
+  const discardPending = () => {
+    for (const id of pendingAttachments.current) projectAttachmentApi.discard(id).catch(() => {});
+    pendingAttachments.current.clear();
+  };
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      if (!savingRef.current) {
+        for (const id of pendingAttachments.current) projectAttachmentApi.discard(id).catch(() => {});
+        pendingAttachments.current.clear();
+      }
+    };
+  }, []);
+
   const openCreate = () => {
+    discardPending();
+    setAttachmentNotice('');
+    setAttachmentError('');
     setEditingId(null);
     setForm(emptyProject());
     setFormError('');
@@ -51,6 +79,9 @@ function ProjectsTab() {
       const response = await projectApi.getAdminProject(projectId);
       const project = response?.data;
       if (!project?.projectId) throw new Error('프로젝트 상세 응답이 올바르지 않습니다.');
+      discardPending();
+      setAttachmentNotice('');
+      setAttachmentError('');
       setEditingId(project.projectId);
       setForm({
         title: project.title || '',
@@ -63,6 +94,7 @@ function ProjectsTab() {
         imageUrl: project.imageUrl || '',
         sortOrder: Number(project.sortOrder ?? 0),
         status: String(project.status ?? 0),
+        attachments: project.attachments || [],
         sections: (project.sections || []).map((section, index) => ({
           title: section.title || '',
           content: section.content || '',
@@ -120,9 +152,60 @@ function ProjectsTab() {
     }
   };
 
+  const uploadAttachments = async (files) => {
+    if (attaching || uploading || saving || !files.length) return;
+    const selected = Array.from(files);
+    setAttachmentError('');
+    setAttachmentNotice('');
+    if (selected.length + form.attachments.length > MAX_PROJECT_ATTACHMENTS) {
+      setAttachmentError('첨부파일은 최대 10개까지 등록할 수 있습니다.');
+      return;
+    }
+    for (const file of selected) {
+      const error = validateAttachment(file);
+      if (error) { setAttachmentError(`${file.name}: ${error}`); return; }
+    }
+    setAttaching(true);
+    let uploaded = 0;
+    try {
+      for (const file of selected) {
+        if (!mounted.current) break;
+        const response = await projectAttachmentApi.upload(file);
+        const item = response?.data;
+        if (!item?.fileId || !item.fileName || item.sizeBytes !== file.size) throw new Error('첨부파일 업로드 결과를 확인할 수 없습니다.');
+        if (!mounted.current) { await projectAttachmentApi.discard(item.fileId).catch(() => {}); break; }
+        pendingAttachments.current.add(item.fileId);
+        setForm(current => ({ ...current, attachments: [...current.attachments, item] }));
+        uploaded++;
+      }
+      if (mounted.current && uploaded) setAttachmentNotice(`${uploaded}개 파일이 첨부되었습니다. 프로젝트를 저장하면 다운로드할 수 있습니다.`);
+    } catch (error) {
+      if (mounted.current) setAttachmentError(getErrorMessage(error, '첨부파일을 업로드하지 못했습니다.'));
+    } finally {
+      if (mounted.current) setAttaching(false);
+    }
+  };
+  const removeAttachment = item => {
+    setForm(current => ({ ...current, attachments: current.attachments.filter(file => file.fileId !== item.fileId) }));
+    setAttachmentNotice('프로젝트를 저장하면 파일 목록에 반영됩니다.');
+    if (pendingAttachments.current.delete(item.fileId)) {
+      projectAttachmentApi.discard(item.fileId).catch(() => {});
+    }
+  };
+  const moveAttachment = (index, delta) => {
+    setForm(current => {
+      const attachments = [...current.attachments];
+      const target = index + delta;
+      if (target < 0 || target >= attachments.length) return current;
+      [attachments[index], attachments[target]] = [attachments[target], attachments[index]];
+      return { ...current, attachments };
+    });
+  };
+
   const handleSave = async (e) => {
     e.preventDefault();
-    if (saving || uploading) return;
+    if (saving || uploading || attaching) return;
+    savingRef.current = true;
     setSaving(true);
     setFormError('');
     const payload = {
@@ -136,6 +219,7 @@ function ProjectsTab() {
       imageUrl: form.imageUrl.trim(),
       sortOrder: Number(form.sortOrder),
       status: Number(form.status),
+      attachmentIds: form.attachments.map(file => file.fileId),
       sections: form.sections.map((section, index) => ({
         ...section,
         title: section.title.trim(),
@@ -152,6 +236,7 @@ function ProjectsTab() {
     try {
       if (editingId === null) await projectApi.createProject(payload);
       else await projectApi.updateProject(editingId, payload);
+      pendingAttachments.current.clear();
       setFormOpen(false);
       setEditingId(null);
       setForm(emptyProject());
@@ -159,7 +244,9 @@ function ProjectsTab() {
     } catch (error) {
       setFormError(getErrorMessage(error, '프로젝트를 저장하지 못했습니다.'));
     } finally {
-      setSaving(false);
+      savingRef.current = false;
+      if (!mounted.current) discardPending();
+      else setSaving(false);
     }
   };
 
@@ -201,7 +288,7 @@ function ProjectsTab() {
           <h2>프로젝트 관리</h2>
           <p>총 {list.total}개</p>
         </div>
-        <button type="button" className="btn btn-primary" onClick={openCreate}>
+        <button type="button" className="btn btn-primary" onClick={openCreate} disabled={saving || uploading || attaching || loadingProject}>
           프로젝트 등록
         </button>
       </div>
@@ -251,10 +338,26 @@ function ProjectsTab() {
                 className="form-control"
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
-                disabled={uploading || saving}
+                disabled={uploading || saving || attaching}
                 onChange={(e) => uploadImage(e.target.files?.[0], (imageUrl) => setForm((current) => ({ ...current, imageUrl })))}
               />
             </Field>
+
+            <section className="project-attachments" aria-label="프로젝트 첨부파일">
+              <div className="attachment-heading">
+                <div><h4>첨부파일</h4><p>{form.attachments.length} / {MAX_PROJECT_ATTACHMENTS}개 · 파일당 최대 10MB</p></div>
+                <button type="button" className="btn btn-secondary btn-sm" disabled={saving || uploading || attaching || form.attachments.length >= MAX_PROJECT_ATTACHMENTS}
+                  onClick={() => attachmentInput.current?.click()}>{attaching ? '파일 업로드 중…' : '+ 파일 첨부'}</button>
+              </div>
+              <input ref={attachmentInput} className="attachment-file-input" type="file" accept={ATTACHMENT_ACCEPT} multiple aria-label="프로젝트 첨부파일 선택"
+                disabled={saving || uploading || attaching} onChange={event => { const files = Array.from(event.target.files || []); event.target.value = ''; uploadAttachments(files); }} />
+              {attachmentError && <div className="alert alert-error" role="alert">{attachmentError}</div>}
+              {attachmentNotice && <div className="alert alert-success" role="status">{attachmentNotice}</div>}
+              {!form.attachments.length && <div className="attachment-empty">프로젝트 방문자에게 제공할 파일을 추가하세요.</div>}
+              <ProjectAttachmentList files={form.attachments} fetchFile={projectAttachmentApi.downloadAdmin}
+                disabled={saving || attaching || uploading} onRemove={removeAttachment} onMove={moveAttachment} />
+              <p className="attachment-help">PDF, 한글(HWP/HWPX), Word, Excel, PowerPoint, ZIP, TXT, CSV, 이미지 파일 · 공개 프로젝트에서만 다운로드할 수 있습니다.</p>
+            </section>
 
             <div className="admin-section-heading">
               <h4>상세 콘텐츠 섹션</h4>
@@ -286,8 +389,9 @@ function ProjectsTab() {
                       else sectionEditorRefs.current.delete(sectionIndex);
                     }}
                     initialContent={section.content}
-                    disabled={saving || uploading}
+                    disabled={saving || uploading || attaching}
                     onUploadImage={uploadInlineImage}
+                    onAttachFile={form.attachments.length < MAX_PROJECT_ATTACHMENTS ? () => attachmentInput.current?.click() : undefined}
                   />
                 </Field>
                 <div className="admin-section-heading">
@@ -310,7 +414,7 @@ function ProjectsTab() {
                         className="form-control"
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
-                        disabled={uploading || saving}
+                        disabled={uploading || saving || attaching}
                         onChange={(e) => uploadImage(e.target.files?.[0], (imageUrl) => updateImage(sectionIndex, imageIndex, { imageUrl }))}
                       />
                     </Field>
@@ -341,11 +445,11 @@ function ProjectsTab() {
 
             <FormError>{formError}</FormError>
             <div className="admin-form-actions">
-              <button type="button" className="btn btn-secondary" onClick={() => setFormOpen(false)} disabled={saving || uploading}>
+              <button type="button" className="btn btn-secondary" onClick={() => { discardPending(); setFormOpen(false); }} disabled={saving || uploading || attaching}>
                 취소
               </button>
-              <button type="submit" className="btn btn-primary" disabled={saving || uploading}>
-                {uploading ? '이미지 업로드 중...' : saving ? '저장 중...' : '저장'}
+              <button type="submit" className="btn btn-primary" disabled={saving || uploading || attaching}>
+                {attaching ? '파일 업로드 중...' : uploading ? '이미지 업로드 중...' : saving ? '저장 중...' : '저장'}
               </button>
             </div>
           </div>
@@ -368,8 +472,8 @@ function ProjectsTab() {
                   <td>{project.status === 1 ? '공개' : project.status === 2 ? '비공개' : '임시 저장'}</td>
                   <td>
                     <div className="action-buttons">
-                      <button type="button" className="btn btn-sm btn-primary" onClick={() => openEdit(project.projectId)} disabled={loadingProject}>수정</button>
-                      <button type="button" className="btn btn-sm btn-danger" onClick={() => deleteProject(project)}>삭제</button>
+                      <button type="button" className="btn btn-sm btn-primary" onClick={() => openEdit(project.projectId)} disabled={loadingProject || saving || uploading || attaching}>수정</button>
+                      <button type="button" className="btn btn-sm btn-danger" onClick={() => deleteProject(project)} disabled={saving || uploading || attaching}>삭제</button>
                     </div>
                   </td>
                 </tr>

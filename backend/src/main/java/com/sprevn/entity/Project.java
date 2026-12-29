@@ -37,4 +37,8 @@ public class Project {
     private LocalDateTime publishedAt;
     private Integer sortOrder;
     private List<ProjectSection> sections;
+
+    // IDs are sent on save; metadata is returned on detail reads.
+    private List<String> attachmentIds;
+    private List<ProjectAttachment> attachments;
 }

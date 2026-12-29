@@ -12,7 +12,8 @@ import ChangwonBiennale from './data/ChangwonBiennale';
 import BulmosanGoods from './data/BulmosanGoods.js';
 
 import { useSignedUrls } from '../../hooks/useSignedUrl.js';
-import { projectApi } from '../../api';
+import { projectApi, projectAttachmentApi } from '../../api';
+import ProjectAttachmentList from '../../components/ProjectAttachmentList';
 import { sanitizeRichContent } from '../../utils/sanitizeRichContent';
 import '../../utils/richArticle.css';
 
@@ -823,6 +824,14 @@ function ProjectDetailPage() {
       {/* ==================================================
           BACK
       ================================================== */}
+
+      {isCmsProject && project.attachments?.length > 0 && (
+        <section className="project-attachments" aria-label="프로젝트 첨부파일">
+          <div className="attachment-heading"><h2>첨부파일</h2><span className="attachment-help">{project.attachments.length}개</span></div>
+          <ProjectAttachmentList files={project.attachments}
+            fetchFile={fileId => projectAttachmentApi.downloadPublic(project.projectId, fileId)} />
+        </section>
+      )}
 
       <section className="project-detail-navigation">
 

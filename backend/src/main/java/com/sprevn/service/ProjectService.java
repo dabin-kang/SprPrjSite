@@ -21,6 +21,7 @@ public class ProjectService {
 
     private final ProjectMapper projectMapper;
     private final ProjectContentMapper projectContentMapper;
+    private final ProjectAttachmentService attachments;
 
     // 페이지 번호 및 크기 검증
     private int getOffset(int page, int size) {
@@ -151,6 +152,7 @@ public class ProjectService {
                 .toList());
         }
         project.setSections(sections);
+        project.setAttachments(attachments.forProject(projectId));
         return project;
     }
 
@@ -168,6 +170,7 @@ public class ProjectService {
         if (project.getSections() != null) {
             saveSections(project.getProjectId(), project.getSections());
         }
+        attachments.replaceForProject(project.getProjectId(), project.getAttachmentIds());
     }
 
     // 프로젝트 수정
@@ -246,6 +249,7 @@ public class ProjectService {
         if (request.getSections() != null) {
             saveSections(existing.getProjectId(), request.getSections());
         }
+        attachments.replaceForProject(existing.getProjectId(), request.getAttachmentIds());
     }
 
     private void saveSections(Long projectId, List<ProjectSection> sections) {
@@ -309,7 +313,7 @@ public class ProjectService {
     // 프로젝트 삭제
     public void deleteProject(Long projectId) {
 
-        getProject(projectId);
+        Project existing = getProject(projectId);
 
         int deleted = projectMapper.delete(projectId);
 
@@ -318,5 +322,6 @@ public class ProjectService {
                 "프로젝트 삭제에 실패했습니다."
             );
         }
+        attachments.deleteStorageAfterCommit(existing.getAttachments());
     }
 }

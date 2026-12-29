@@ -71,13 +71,13 @@ export const projectApi = {
   getProject: (id) => api.get(`/projects/${id}`),
 
   createProject: (data) =>
-    api.post('/projects', data),
+    api.post('/projects', data, { timeout: 120000 }),
 
   updateProject: (id, data) =>
-    api.put(`/projects/${id}`, data),
+    api.put(`/projects/${id}`, data, { timeout: 120000 }),
 
   deleteProject: (id) =>
-    api.delete(`/projects/${id}`),
+    api.delete(`/projects/${id}`, { timeout: 120000 }),
 
   // 백엔드를 통한 관리자 이미지 업로드
   uploadProjectImage: (file, slug) => {
@@ -93,6 +93,25 @@ export const projectApi = {
   },
 };
 
+
+// Project attachment API. Draft file uploads/preview require administrator authentication.
+export const projectAttachmentApi = {
+  upload: (file) => {
+    const data = new FormData();
+    data.append('file', file);
+    return api.post('/projects/admin/attachments/upload', data, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: 120000,
+    });
+  },
+  discard: (fileId) => api.delete(`/projects/admin/attachments/${encodeURIComponent(fileId)}`),
+  downloadAdmin: (fileId) => api.get(`/projects/admin/attachments/${encodeURIComponent(fileId)}/download`, {
+    responseType: 'blob', timeout: 120000,
+  }),
+  downloadPublic: (projectId, fileId) => api.get(`/projects/${encodeURIComponent(projectId)}/attachments/${encodeURIComponent(fileId)}/download`, {
+    responseType: 'blob', timeout: 120000,
+  }),
+};
 
 // Inquiry API
 export const inquiryApi = {

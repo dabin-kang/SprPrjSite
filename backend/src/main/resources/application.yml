@@ -57,4 +57,5 @@ supabase:
   url: ${SUPABASE_URL:}
   service-role-key: ${SUPABASE_SERVICE_ROLE_KEY:}
   storage-bucket: ${SUPABASE_STORAGE_BUCKET:spr_sg}
+  attachment-bucket: ${SUPABASE_ATTACHMENT_BUCKET:spr_project_attachments}
 

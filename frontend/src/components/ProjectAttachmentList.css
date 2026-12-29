@@ -1,0 +1,26 @@
+.project-attachments { margin: 0 0 24px; min-width: 0; padding: clamp(14px, 2.5vw, 24px); border: 1px solid var(--border); background: var(--bg-white); border-radius: 3px; }
+.project-detail-page .project-attachments { max-width: 100%; margin: 50px 0 64px; }
+.attachment-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.attachment-heading h2, .attachment-heading h4 { font: 700 1.2rem/1.4 var(--font-display); color: var(--ink); margin: 0; }
+.attachment-heading p, .attachment-help { color: var(--text-gray); font-size: .81rem; line-height: 1.6; margin: 5px 0 0; }
+.attachment-file-input { display: none; }
+.project-attachment-list { display: grid; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.project-attachment-item { display: flex; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: 3px; padding: 12px; min-width: 0; background: var(--paper); }
+.attachment-type { display: grid; place-items: center; min-width: 52px; height: 44px; padding: 4px; border: 1px solid var(--border); background: var(--bg-white); color: var(--accent); font: 700 .78rem/1 var(--font-mono); }
+.attachment-info { display: grid; gap: 4px; min-width: 0; flex: 1; }
+.attachment-info strong { color: var(--ink); font-size: .9rem; overflow-wrap: anywhere; }
+.attachment-info small { color: var(--text-gray); font-size: .77rem; }
+.attachment-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.attachment-download { display: grid; gap: 4px; min-width: 0; }
+.attachment-download .btn { white-space: nowrap; }
+.attachment-error { color: #a3342b; max-width: 180px; overflow-wrap: anywhere; font-size: .76rem; }
+.attachment-order { display: flex; gap: 4px; }
+.attachment-order button { min-width: 32px; height: 32px; background: var(--bg-white); border: 1px solid var(--border); color: var(--ink); border-radius: 2px; }
+.attachment-order button:disabled { opacity: .35; }
+.attachment-empty { padding: 16px; border: 1px dashed var(--border); color: var(--text-gray); font-size: .85rem; text-align: center; }
+.attachment-help { margin-top: 14px; }
+@media (max-width: 600px) {
+  .project-attachment-item { flex-wrap: wrap; gap: 8px; padding: 10px; }
+  .attachment-info { flex-basis: calc(100% - 62px); }
+  .attachment-actions { flex-basis: 100%; justify-content: flex-end; }
+}
