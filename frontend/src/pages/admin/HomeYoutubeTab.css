@@ -1,0 +1,43 @@
+.yt-admin { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.yt-admin .admin-panel-header { margin-bottom: 0; }
+.yt-admin-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.yt-admin-panel { min-width: 0; padding: clamp(14px, 2.4vw, 25px); background: var(--bg-white); border: 1px solid var(--border); border-radius: 3px; }
+.yt-admin-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+.yt-admin-section-heading h3 { color: var(--ink); font: 700 1.25rem/1.4 var(--font-display); }
+.yt-admin-section-heading p { color: var(--text-gray); font-size: .82rem; margin: 5px 0 0; }
+.yt-admin-settings-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 14px; }
+.yt-admin-settings-fields .yt-admin-field { margin-bottom: 0; }
+.yt-admin-field { display: grid; gap: 6px; min-width: 0; margin-bottom: 14px; }
+.yt-admin-field:last-child { margin-bottom: 0; }
+.yt-admin-field label { font-weight: 700; font-size: .86rem; color: var(--ink); }
+.yt-admin-field small, .yt-admin-help { color: var(--text-gray); font-size: .79rem; line-height: 1.6; }
+.yt-admin-field .yt-admin-invalid { color: #a3342b; }
+.yt-admin-list { display: grid; gap: 14px; }
+.yt-admin-item { min-width: 0; border: 1px solid var(--border); background: var(--paper); border-radius: 3px; padding: 14px; }
+.yt-admin-item-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.yt-admin-item-heading > strong { font-size: .93rem; }
+.yt-admin-status { padding: 3px 8px; font-size: .75rem; font-weight: 700; border: 1px solid var(--border); color: var(--text-gray); background: var(--bg-white); border-radius: 2px; }
+.yt-admin-status.is-public { color: #49623a; background: #eaf0dd; border-color: #c8d4b0; }
+.yt-admin-order { margin-left: auto; display: flex; gap: 5px; }
+.yt-admin-order button { min-width: 35px; height: 35px; padding: 0 8px; color: var(--ink); background: var(--bg-white); border: 1px solid var(--border); border-radius: 2px; font-weight: 700; }
+.yt-admin-order button:disabled { opacity: .38; }
+.yt-admin-order button:hover:not(:disabled) { border-color: var(--accent); }
+.yt-admin-order .yt-admin-remove { color: #a3342b; font-size: .8rem; }
+.yt-admin-item-body { display: grid; grid-template-columns: minmax(160px, .7fr) minmax(0, 1.3fr); align-items: start; gap: 18px; }
+.yt-admin-preview { min-width: 0; }
+.yt-admin-screen { aspect-ratio: 16/9; background: #2d3027; color: #f4efdf; border: 1px solid var(--border); position: relative; overflow: hidden; }
+.yt-admin-screen iframe { width: 100%; height: 100%; display: block; border: 0; }
+.yt-admin-play { position: absolute; inset: 0; width: 100%; height: 100%; display: grid; place-items: center; border: 0; background: transparent; color: white; }
+.yt-admin-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.yt-admin-play span { z-index: 1; display: grid; place-items: center; width: 48px; height: 35px; background: #242820e8; border: 1px solid #ffffffb0; border-radius: 3px; }
+.yt-admin-play:hover span { background: #a3342b; }
+.yt-admin-placeholder { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center; font-size: .8rem; }
+.yt-admin-external { display: inline-block; color: var(--accent); font-size: .8rem; font-weight: 700; margin-top: 8px; }
+.yt-admin-check { display: flex; align-items: center; gap: 8px; font-size: .88rem; font-weight: 700; color: var(--ink); }
+.yt-admin-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.yt-admin-empty { padding: 25px; text-align: center; color: var(--text-gray); border: 1px dashed var(--border); }
+.yt-admin-help { display: block; margin-top: 15px; }
+.yt-admin-footer { border-top: 1px solid var(--border); padding: 14px 0; }
+.yt-admin-footer > span { flex: 1; color: var(--text-gray); font-size: .82rem; }
+@media (max-width: 980px) { .yt-admin-settings-fields { grid-template-columns: 1fr; gap: 14px; } .yt-admin-item-body { grid-template-columns: 1fr; } .yt-admin-preview { max-width: 420px; } }
+@media (max-width: 480px) { .yt-admin { gap: 12px; } .yt-admin-item { padding: 10px; } .yt-admin-item-body { gap: 12px; } .yt-admin-footer > span { flex-basis: 100%; } }

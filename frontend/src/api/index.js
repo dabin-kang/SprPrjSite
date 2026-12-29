@@ -158,6 +158,13 @@ export const homeBannerApi = {
   },
 };
 
+// Home YouTube API
+export const homeYoutubeApi = {
+  getPublic: () => api.get('/home-youtube'),
+  getAdmin: () => api.get('/admin/home-youtube'),
+  save: (settings) => api.put('/admin/home-youtube', settings),
+};
+
 // Admin API
 export const adminApi = {
   getUsers: (page = 1, size = 10) => api.get(`/admin/users?page=${page}&size=${size}`),

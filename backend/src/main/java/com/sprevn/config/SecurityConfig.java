@@ -50,7 +50,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // Health Check 및 공용 API 허용
                         .requestMatchers("/health").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/home-banner").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/home-banner", "/home-youtube").permitAll()
                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/events/**").permitAll()
                         // 관리자 프로젝트 API는 관리자만 접근 가능

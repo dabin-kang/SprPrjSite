@@ -5,9 +5,10 @@ import './MainPage.css';
 
 import { useSignedUrls } from '../../hooks/useSignedUrl';
 
-import { projectApi, homeBannerApi } from '../../api';
+import { projectApi, homeBannerApi, homeYoutubeApi } from '../../api';
 import { DEFAULT_BANNER } from './homeBanner';
 import HomeHero from './HomeHero';
+import HomeYoutubeSection from './HomeYoutubeSection';
 import ChangwonBiennale from '../project/data/ChangwonBiennale';
 import BulmosanGoods from '../project/data/BulmosanGoods';
 
@@ -114,23 +115,16 @@ function MainPage() {
   }, {});
 
 
-const youtubeVideos = [
-  {
-    id: 'YUH_5Hgew44',
-    title: '영상 01',
-    type: 'youtube',
-  },
-  {
-    id: '5zVFVevvXbQ',
-    title: '영상 02',
-    type: 'youtube',
-  },
-  {
-    id: 'fDubY-AAg0o',
-    title: '영상 03',
-    type: 'youtube',
-  },
-];
+  const [youtube, setYoutube] = useState(null);
+  useEffect(() => {
+    let active = true;
+    homeYoutubeApi.getPublic().then(response => {
+      const data = response?.data;
+      if (active && typeof data?.title === 'string' && Array.isArray(data.videos)) setYoutube(data);
+    }).catch(() => { /* Do not restore old videos during an outage: they may now be private. */ });
+    return () => { active = false; };
+  }, []);
+
 
   return (
     <div className="main-page">
@@ -168,30 +162,7 @@ const youtubeVideos = [
         </div>
       </section>
 
-      <section className="youtube-section section">
-        <div className="container youtube-container">
-          <div className="section-header youtube-header">
-            <div>
-              <h2 className="section-title">영상으로 만나는 말랑뮤즈</h2>
-              <p className="section-subtitle">말랑뮤즈의 작업과 이야기를 영상으로 만나보세요.</p>
-            </div>
-            <a href="https://www.youtube.com/@Bangmoon_bookstore" className="section-more" target="_blank" rel="noopener noreferrer">
-              유튜브 채널 바로가기 <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div className="youtube-grid">
-            {youtubeVideos.map(video => (
-              <article key={video.id} className="youtube-card">
-                <div className="youtube-video">
-                  <iframe src={`https://www.youtube.com/embed/${video.id}`} title={video.title} loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
-                </div>
-                <div className="youtube-info"><h3>{video.title}</h3></div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HomeYoutubeSection settings={youtube} />
     </div>
   );
 }

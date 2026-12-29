@@ -23,7 +23,9 @@
 .youtube-video { aspect-ratio: 16 / 9; background: var(--primary); }
 .youtube-video iframe { display: block; border: 0; width: 100%; height: 100%; }
 .youtube-info { padding: 13px 16px; border-top: 1px solid var(--border); }
-.youtube-info h3 { font-size: .95rem; color: var(--text-dark); font-weight: 650; }
+.youtube-info h3 { font-size: .95rem; color: var(--text-dark); font-weight: 650; overflow-wrap: anywhere; }
+.youtube-watch-link { display: inline-block; color: var(--accent); font-size: .8rem; font-weight: 650; margin-top: 8px; }
+.youtube-watch-link:hover { text-decoration: underline; }
 @media (max-width: 960px) {
   .preview-cards, .youtube-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
