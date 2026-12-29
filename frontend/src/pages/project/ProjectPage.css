@@ -13,3 +13,28 @@
 .proj-card-body p { margin-bottom: 22px; color: var(--text-gray); line-height: 1.75; overflow-wrap: anywhere; }
 .project-more { margin-top: auto; padding-top: 13px; border-top: 1px solid var(--border-light); color: var(--accent); font-size: .9rem; font-weight: 750; }
 @media (max-width: 680px) { .projects-grid { grid-template-columns: minmax(0,1fr); padding-block: 25px 50px; gap: 20px; } }
+
+.project-list-summary { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding-top:32px; padding-bottom:12px; color:var(--text-gray); font-size:.86rem; scroll-margin-top:100px; }
+.project-list-summary:focus { outline:none; }
+.project-list-summary:focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
+.project-list-summary + .projects-grid { padding-top:0; padding-bottom:32px; }
+.project-list-error { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:24px; color:var(--accent); }
+.project-pagination { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; padding-bottom:64px; }
+.project-page-numbers { display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; }
+.project-page-button { display:inline-flex; align-items:center; justify-content:center; min-width:42px; min-height:42px; padding:8px 11px; border:1px solid var(--border); background:var(--paper); color:var(--primary); font:inherit; font-weight:700; cursor:pointer; transition:var(--transition); }
+.project-page-button[aria-current="page"] { background:var(--primary); color:var(--paper); border-color:var(--primary); }
+.project-page-button:hover:not(:disabled):not([aria-current="page"]) { background:var(--bg-white); border-color:var(--primary); }
+.project-page-button:disabled { opacity:.45; cursor:not-allowed; }
+.project-page-button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.project-page-gap { color:var(--text-gray); padding:0 2px; }
+.project-page-direction { white-space:nowrap; }
+@media (max-width: 680px) {
+  .project-list-summary { padding-top:24px; }
+  .project-list-summary + .projects-grid { padding-bottom:24px; }
+  .project-pagination { padding-bottom:44px; gap:7px; }
+  .project-page-numbers { gap:4px; max-width:100%; }
+  .project-page-button { min-width:40px; min-height:42px; padding:7px 9px; }
+}
+@media (max-width: 420px) {
+  .project-page-numbers { flex-basis:100%; order:-1; margin-bottom:2px; }
+}
