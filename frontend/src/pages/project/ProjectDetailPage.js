@@ -14,6 +14,8 @@ import BulmosanGoods from './data/BulmosanGoods.js';
 import { useSignedUrls } from '../../hooks/useSignedUrl.js';
 import { projectApi, projectAttachmentApi } from '../../api';
 import ProjectAttachmentList from '../../components/ProjectAttachmentList';
+import CoverImageArchive from './CoverImageArchive';
+import { isCoverImageProject, getLegacyCovers } from '../../utils/projectCoverImages';
 import { sanitizeRichContent } from '../../utils/sanitizeRichContent';
 import '../../utils/richArticle.css';
 
@@ -390,6 +392,9 @@ function ProjectDetailPage() {
   }
 
 
+  const isCover = isCoverImageProject(project);
+  const LegacyWrapper = isCover ? CoverLegacyDetails : React.Fragment;
+
   return (
     <main className="project-detail-page">
 
@@ -414,6 +419,8 @@ function ProjectDetailPage() {
       </section>
 
 
+      {isCover && <CoverImageArchive key={project.projectId} project={project} legacy={getLegacyCovers(project, resolveImage)} />}
+      <LegacyWrapper>
       {/* ==================================================
           HERO IMAGE
       ================================================== */}
@@ -833,6 +840,7 @@ function ProjectDetailPage() {
         </section>
       )}
 
+      </LegacyWrapper>
       <section className="project-detail-navigation">
 
         <Link to="/projects">
@@ -843,6 +851,10 @@ function ProjectDetailPage() {
 
     </main>
   );
+}
+
+function CoverLegacyDetails({ children }) {
+  return <details className="cover-archive-legacy"><summary>기존 프로젝트 소개 및 자료</summary>{children}</details>;
 }
 
 export default ProjectDetailPage;

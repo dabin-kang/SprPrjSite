@@ -7,6 +7,7 @@ import EventsTab from './EventsTab';
 import InquiriesTab from './InquiriesTab';
 import MagazinesTab from './MagazinesTab';
 import ProjectsTab from './ProjectsTab';
+import CoverImagesTab from './CoverImagesTab';
 import UsersTab from './UsersTab';
 
 const TABS = [
@@ -16,6 +17,7 @@ const TABS = [
   { key: 'users', label: '회원 관리', Component: UsersTab },
   { key: 'events', label: '이벤트 관리', Component: EventsTab },
   { key: 'projects', label: '프로젝트 관리', Component: ProjectsTab },
+  { key: 'cover-images', label: '대문이미지 관리', Component: CoverImagesTab },
   { key: 'inquiries', label: '문의 관리', Component: InquiriesTab },
   { key: 'magazines', label: '매거진 관리', Component: MagazinesTab },
 ];

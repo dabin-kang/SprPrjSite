@@ -113,6 +113,31 @@ export const projectAttachmentApi = {
   }),
 };
 
+// Dedicated monthly-cover archive (only the existing ydimage project).
+const coverPath = (projectId, admin = false) => `/projects/${admin ? 'admin/' : ''}${encodeURIComponent(projectId)}/cover-images`;
+export const projectCoverApi = {
+  getProject: () => api.get('/projects/admin/cover-images/project'),
+  list: (projectId, admin = false) => api.get(coverPath(projectId, admin)),
+  save: (projectId, year, month, file, previousId) => {
+    const data = new FormData();
+    data.append('year', year);
+    data.append('month', month);
+    data.append('file', file);
+    if (previousId) data.append('previousId', previousId);
+    return api.post(coverPath(projectId, true), data, {
+      headers: { 'Content-Type': 'multipart/form-data' }, timeout: 120000,
+    });
+  },
+  remove: (projectId, id) => api.delete(`${coverPath(projectId, true)}/${encodeURIComponent(id)}`, { timeout: 120000 }),
+  thumbnailUrl: (projectId, id) => `${API_BASE_URL}/api${coverPath(projectId)}/${encodeURIComponent(id)}/thumbnail`,
+  adminThumbnail: (projectId, id) => api.get(`${coverPath(projectId, true)}/${encodeURIComponent(id)}/thumbnail`, {
+    responseType: 'blob', timeout: 120000,
+  }),
+  download: (projectId, id, admin = false) => api.get(`${coverPath(projectId, admin)}/${encodeURIComponent(id)}/download`, {
+    responseType: 'blob', timeout: 120000,
+  }),
+};
+
 // Inquiry API
 export const inquiryApi = {
   createInquiry: (data) => api.post('/inquiries', data),

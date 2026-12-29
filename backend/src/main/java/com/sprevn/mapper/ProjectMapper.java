@@ -75,6 +75,9 @@ public interface ProjectMapper {
         @Param("projectId") Long projectId
     );
 
+    @Select("SELECT * FROM spr_project WHERE slug = #{slug}")
+    Optional<Project> findBySlug(@Param("slug") String slug);
+
     // 공개 프로젝트 목록
     @Select("""
         SELECT *
