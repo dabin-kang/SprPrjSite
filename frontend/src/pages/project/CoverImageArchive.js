@@ -24,7 +24,7 @@ export function CoverThumbnail({ projectId, item, admin = false }) {
   const src = item.legacy ? item.url : admin ? privateUrl : projectCoverApi.thumbnailUrl(projectId, item.coverId);
   return <div className="cover-thumb">
     {broken ? <span>이미지를 불러오지 못했습니다.</span> : src ? (
-      <img src={src} alt={`${coverPeriod(item)} 대문이미지`} loading="lazy" onError={() => setBroken(true)} />
+      <img src={src} alt={`${coverPeriod(item)} 월간이미지`} loading="lazy" onError={() => setBroken(true)} />
     ) : <span>이미지 로딩 중…</span>}
   </div>;
 }
@@ -66,7 +66,7 @@ function CoverPreview({ item, projectId, close }) {
   return <dialog ref={dialog} className="cover-preview" onClose={close} aria-label={`${coverPeriod(item)} 이미지 미리보기`}>
     <div className="cover-preview-head"><h2>{coverPeriod(item)}</h2>
       <button type="button" className="cover-button" onClick={() => dialog.current.close()} aria-label="미리보기 닫기">닫기 ×</button></div>
-    <img className="cover-preview-image" src={item.legacy ? item.url : full || projectCoverApi.thumbnailUrl(projectId, item.coverId)} alt={`${coverPeriod(item)} 대문이미지`} />
+    <img className="cover-preview-image" src={item.legacy ? item.url : full || projectCoverApi.thumbnailUrl(projectId, item.coverId)} alt={`${coverPeriod(item)} 월간이미지`} />
     {failed && <p className="cover-error">원본 미리보기를 불러오지 못했습니다.</p>}
     <CoverDownload projectId={projectId} item={item} />
   </dialog>;
@@ -91,9 +91,9 @@ export default function CoverImageArchive({ project, legacy }) {
   const all = useMemo(() => mergeCovers(saved, legacy), [saved, legacy]);
   const years = [...new Set(all.map(item => item.coverYear))];
   const filtered = filterCovers(all, year, month);
-  return <section className="cover-archive" aria-label="월별 대문이미지 아카이브">
+  return <section className="cover-archive" aria-label="월간이미지 아카이브">
     <div className="cover-archive-intro">
-      <div><p className="cover-eyebrow">MONTHLY COVER ARCHIVE</p><h2>한 달에 한 장, 대문이미지</h2>
+      <div><p className="cover-eyebrow">MONTHLY IMAGE ARCHIVE</p><h2>한 달에 한 장, 월간이미지</h2>
       <p>매달 새롭게 만나는 이미지. 마음에 드는 달의 이미지를 원본으로 간직하세요.</p></div>
       <div className="cover-archive-total"><strong>{all.length}</strong><span>장 보관 중</span></div>
     </div>

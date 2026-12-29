@@ -17,7 +17,7 @@ const TABS = [
   { key: 'users', label: '회원 관리', Component: UsersTab },
   { key: 'events', label: '이벤트 관리', Component: EventsTab },
   { key: 'projects', label: '프로젝트 관리', Component: ProjectsTab },
-  { key: 'cover-images', label: '대문이미지 관리', Component: CoverImagesTab },
+  { key: 'cover-images', label: '월간이미지 관리', Component: CoverImagesTab },
   { key: 'inquiries', label: '문의 관리', Component: InquiriesTab },
   { key: 'magazines', label: '매거진 관리', Component: MagazinesTab },
 ];

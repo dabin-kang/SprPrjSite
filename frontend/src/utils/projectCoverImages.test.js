@@ -11,6 +11,7 @@ test('only the dedicated project and explicitly dated safe legacy images qualify
   expect(isCoverImageProject(cover)).toBe(true);
   expect(getLegacyCovers({ ...cover, slug: 'other' })).toEqual([]);
   expect(getLegacyCovers(cover).map(x => [x.coverYear,x.coverMonth,x.legacy])).toEqual([[2027,1,true],[2026,12,true]]);
+  expect(getLegacyCovers(cover)[0].fileName).toBe('월간이미지-2027-01.jpg');
 });
 test('new archive entries override legacy entries and filter by year/month, newest first', () => {
   const saved = { coverYear: 2027, coverMonth: 1, coverId: 'new', fileName: 'january.png' };

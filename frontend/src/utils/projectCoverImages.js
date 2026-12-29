@@ -34,7 +34,7 @@ export function getLegacyCovers(project, resolveImage = safeRichUrl) {
     const url = [...urls][0];
     const extension = new URL(url, window.location.origin).pathname.match(/\.(jpe?g|png|webp|gif)$/i)?.[0]?.toLowerCase() || '.jpg';
     const item = { coverYear, coverMonth, legacy: true, url,
-      coverId: `legacy-${coverYear}-${coverMonth}`, fileName: `대문이미지-${coverYear}-${String(coverMonth).padStart(2, '0')}${extension}` };
+      coverId: `legacy-${coverYear}-${coverMonth}`, fileName: `월간이미지-${coverYear}-${String(coverMonth).padStart(2, '0')}${extension}` };
     const key = monthKey(item);
     if (items.has(key)) ambiguous.add(key);
     items.set(key, item);

@@ -72,7 +72,7 @@ public class ProjectCoverImageService {
             try { mapper.createTableIfMissing(); }
             catch (DataAccessException failure) {
                 throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
-                    "대문이미지 테이블을 만들지 못했습니다. Railway에서 마이그레이션을 실행해 주세요.", failure);
+                    "월간이미지 테이블을 만들지 못했습니다. Railway에서 마이그레이션을 실행해 주세요.", failure);
             }
             old = mapper.findMonth(projectId, year, month);
         }
@@ -128,7 +128,7 @@ public class ProjectCoverImageService {
         try { storage.deleteAll(List.of(original(id), thumb(id))); }
         catch (Exception e) {
             if (e instanceof InterruptedException) Thread.currentThread().interrupt();
-            log.warn("대문이미지 저장소 정리 필요: {}", id);
+            log.warn("월간이미지 저장소 정리 필요: {}", id);
         }
     }
 
@@ -175,7 +175,7 @@ public class ProjectCoverImageService {
     public record Download(String fileName, byte[] bytes) {}
 
     private static ResponseStatusException notFound() {
-        return new ResponseStatusException(HttpStatus.NOT_FOUND, "대문이미지 또는 전용 프로젝트를 찾을 수 없습니다.");
+        return new ResponseStatusException(HttpStatus.NOT_FOUND, "월간이미지 또는 전용 프로젝트를 찾을 수 없습니다.");
     }
     private static ResponseStatusException conflict() {
         return new ResponseStatusException(HttpStatus.CONFLICT, "해당 월 이미지가 이미 등록되었거나 변경되었습니다. 목록을 새로고침한 뒤 교체해 주세요.");

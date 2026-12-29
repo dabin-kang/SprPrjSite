@@ -27,7 +27,7 @@ export default function CoverImagesTab() {
     setLoading(true); setError(''); setProject(null); setItems([]);
     projectCoverApi.getProject().then(async result => {
       const id = result?.data?.projectId;
-      if (!id) throw new Error('대문이미지 프로젝트를 찾을 수 없습니다. 프로젝트의 slug가 ydimage인지 확인해 주세요.');
+      if (!id) throw new Error('월간이미지 프로젝트를 찾을 수 없습니다. 프로젝트의 slug가 ydimage인지 확인해 주세요.');
       const [detail, list] = await Promise.all([projectApi.getAdminProject(id), projectCoverApi.list(id, true)]);
       if (active) {
         setProject(detail?.data || result.data);
@@ -98,12 +98,12 @@ export default function CoverImagesTab() {
     finally { setBusy(false); }
   };
 
-  if (loading) return <p role="status">대문이미지 프로젝트를 불러오는 중입니다.</p>;
+  if (loading) return <p role="status">월간이미지 프로젝트를 불러오는 중입니다.</p>;
   if (!project) return <div role="alert" className="cover-admin"><p className="cover-error">{error || '프로젝트를 찾을 수 없습니다.'}</p>
     <button type="button" className="cover-button" onClick={() => setReload(r => r + 1)}>다시 불러오기</button></div>;
   return <section className="cover-admin">
     <div className="cover-archive-intro">
-      <div><p className="cover-eyebrow">MONTHLY COVER ARCHIVE</p><h2>{project.title}</h2>
+      <div><p className="cover-eyebrow">MONTHLY IMAGE ARCHIVE</p><h2>{project.title}</h2>
         <p>년·월과 이미지 파일을 선택하세요. 해당 월의 한 장을 관리합니다.</p>
         {project.status !== 1 && <p>현재 프로젝트는 비공개 상태입니다.</p>}
       </div>
@@ -131,7 +131,7 @@ export default function CoverImagesTab() {
         onDrop={e => { e.preventDefault(); setDragging(false); choose(e.dataTransfer.files?.[0]); }}>
         <strong>이미지를 선택하거나 여기에 끌어다 놓으세요.</strong>
         <span>JPG · PNG / 최대 10MB</span>
-        <input ref={input} type="file" aria-label="대문이미지 파일" accept={COVER_ACCEPT} disabled={busy} onChange={e => choose(e.target.files?.[0])} />
+        <input ref={input} type="file" aria-label="월간이미지 파일" accept={COVER_ACCEPT} disabled={busy} onChange={e => choose(e.target.files?.[0])} />
       </label>
       {file && <div className="cover-admin-local">
         {localUrl && <img src={localUrl} alt="등록할 이미지 미리보기" />}

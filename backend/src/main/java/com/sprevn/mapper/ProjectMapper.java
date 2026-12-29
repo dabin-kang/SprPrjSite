@@ -78,6 +78,20 @@ public interface ProjectMapper {
     @Select("SELECT * FROM spr_project WHERE slug = #{slug}")
     Optional<Project> findBySlug(@Param("slug") String slug);
 
+    // Idempotent data rename of the dedicated monthly-image project only.
+    // Preserve customized titles/descriptions and all unrelated project fields.
+    @Update("""
+        UPDATE spr_project
+        SET title = CASE WHEN title IN ('대문이미지만들기', '대문이미지 만들기', '대문이미지')
+                         THEN '월간이미지' ELSE title END,
+            description = CASE WHEN description IN ('대문이미지만들기', '대문이미지 만들기', '대문이미지')
+                               THEN '월간이미지' ELSE description END
+        WHERE slug = 'ydimage'
+          AND (title IN ('대문이미지만들기', '대문이미지 만들기', '대문이미지')
+               OR description IN ('대문이미지만들기', '대문이미지 만들기', '대문이미지'))
+        """)
+    int renameMonthlyImageProject();
+
     // 공개 프로젝트 목록
     @Select("""
         SELECT *
